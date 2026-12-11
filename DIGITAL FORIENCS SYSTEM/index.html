@@ -1,0 +1,4370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DIGITAL FORENSICS MANAGEMENT SYSTEM</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:245px;
+    height:100vh;
+    background:#071426;
+    color:white;
+    z-index:1000;
+    overflow-y:auto;
+}
+
+.logo{
+    height:100px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:20px;
+    border-bottom:1px solid #223147;
+}
+
+.logo-icon{
+    width:52px;
+    height:52px;
+    background:#168cff;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+}
+
+.logo h2{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.logo span{
+    color:#65b5f5;
+    font-size:13px;
+}
+
+.menu-title{
+    color:#71819a;
+    font-size:12px;
+    margin:34px 14px 12px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    color:#c4d0df;
+    text-decoration:none;
+    padding:15px 20px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu a:hover{
+    background:#116fc5;
+    color:white;
+}
+
+.menu a.active{
+    background:#168cff;
+    color:white;
+}
+
+.icon{
+    width:20px;
+    text-align:center;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:245px;
+    min-height:100vh;
+}
+
+/* ================= TOP BAR ================= */
+
+.topbar{
+    height:82px;
+    background:linear-gradient(135deg,#ffffff 0%,#f7fbff 100%);
+    border-bottom:1px solid #e3e8ef;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 32px;
+    box-shadow:0 4px 18px rgba(15,23,42,.05);
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.top-title{
+    position:relative;
+    padding-left:14px;
+}
+
+.top-title::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:4px;
+    width:4px;
+    height:38px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#168cff,#38bdf8);
+}
+
+.top-title h1{
+    font-size:24px;
+    font-weight:800;
+    color:#10233f;
+    letter-spacing:-.4px;
+    margin:0;
+}
+
+.top-title p{
+    color:#7b8ba1;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.notification{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:#f2f7fc;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notification:hover{
+    background:#e5f2ff;
+    transform:translateY(-1px);
+}
+
+.profile-card{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:6px 12px 6px 7px;
+    border:1px solid #e1eaf3;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 3px 12px rgba(15,23,42,.05);
+}
+
+.profile-icon{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#168cff,#6c63ff);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    box-shadow:0 5px 12px rgba(22,140,255,.25);
+}
+
+.profile-info{
+    line-height:1.15;
+}
+
+.profile-info strong{
+    display:block;
+    color:#172b4d;
+    font-size:14px;
+}
+
+.profile-info span{
+    display:block;
+    color:#8a98aa;
+    font-size:10px;
+    margin-top:4px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:28px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:linear-gradient(110deg,#06284a,#087bc4,#064d81);
+    color:white;
+    border-radius:16px;
+    padding:32px;
+    min-height:185px;
+    margin-bottom:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:after{
+    content:"🔍";
+    position:absolute;
+    right:70px;
+    top:30px;
+    font-size:110px;
+    opacity:.12;
+}
+
+.hero h2{
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    max-width:650px;
+    color:#d2e8f8;
+    line-height:1.6;
+}
+
+.hero button{
+    margin-top:20px;
+    padding:11px 18px;
+    border:none;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:white;
+    padding:20px;
+    border-radius:13px;
+    border:1px solid #e4e9ef;
+}
+
+.stat p{
+    color:#8793a4;
+    font-size:12px;
+}
+
+.stat h2{
+    font-size:27px;
+    margin-top:8px;
+    color:#13233b;
+}
+
+/* ================= GRID ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e4e9ef;
+    border-radius:13px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.card-title h3{
+    font-size:17px;
+}
+
+.blue{
+    color:#087fe0;
+}
+
+/* ================= SEARCH ================= */
+
+.search{
+    display:flex;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.search input{
+    flex:1;
+    padding:11px;
+    border:1px solid #d9e0e8;
+    border-radius:7px;
+    outline:none;
+}
+
+.search button{
+    background:#087fe0;
+    color:white;
+    border:none;
+    border-radius:7px;
+    padding:0 18px;
+    cursor:pointer;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+th{
+    background:#f5f8fb;
+    color:#6e7c8f;
+    padding:13px;
+    text-align:left;
+    cursor:pointer;
+}
+
+td{
+    padding:13px;
+    border-top:1px solid #edf0f4;
+}
+
+.case-id{
+    color:#087fe0;
+    font-weight:bold;
+}
+
+.status{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.open{
+    background:#fff0d5;
+    color:#d48200;
+}
+
+.closed{
+    background:#e1f7e9;
+    color:#15904e;
+}
+
+.analysis{
+    background:#ebe8ff;
+    color:#6758d7;
+}
+
+.view-btn{
+    background:#edf6ff;
+    color:#087fe0;
+    border:1px solid #cde7fb;
+    padding:6px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* ================= ACTIVITY ================= */
+
+.activity{
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.activity-icon{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#e9f5ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.activity strong{
+    font-size:13px;
+}
+
+.activity p{
+    color:#7f8b9b;
+    font-size:11px;
+    margin-top:3px;
+}
+
+/* ================= QUICK ACTION ================= */
+
+.quick{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.quick button{
+    padding:15px;
+    background:#f8fbfe;
+    border:1px solid #dfe6ed;
+    border-radius:8px;
+    cursor:pointer;
+    text-align:left;
+}
+
+.quick button:hover{
+    border-color:#168cff;
+    background:#f0f8ff;
+}
+
+.quick strong{
+    display:block;
+    color:#172033;
+}
+
+.quick span{
+    color:#8793a4;
+    font-size:11px;
+}
+
+/* ================= FORMS ================= */
+
+.form-card{
+    max-width:900px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group.full{
+    grid-column:1 / -1;
+}
+
+.form-group label{
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:12px;
+    border:1px solid #d9e0e8;
+    border-radius:7px;
+    outline:none;
+    background:white;
+}
+
+.form-group textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.primary-btn{
+    margin-top:20px;
+    background:#087fe0;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.secondary-btn{
+    margin-top:20px;
+    background:#edf1f5;
+    color:#344054;
+    border:none;
+    padding:12px 22px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* ================= EVIDENCE ================= */
+
+.upload-box{
+    border:2px dashed #b9d8ef;
+    background:#f7fbff;
+    border-radius:10px;
+    padding:45px;
+    text-align:center;
+}
+
+.upload-box .big{
+    font-size:40px;
+}
+
+.upload-box p{
+    color:#7c8898;
+    margin:10px 0 18px;
+}
+
+/* ================= QUEUE / STACK ================= */
+
+.ds-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    padding:15px;
+    border-radius:9px;
+    margin-top:15px;
+}
+
+.ds-item{
+    background:white;
+    padding:13px;
+    margin:7px 0;
+    border-radius:6px;
+    border-left:4px solid #168cff;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    text-align:center;
+    padding:60px 20px;
+    color:#8490a0;
+}
+
+.empty-icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    color:#8b96a5;
+    font-size:11px;
+    padding:20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .topbar{padding:0 12px;gap:8px}
+    .top-title{min-width:0;padding-left:10px}
+    .top-title h1{font-size:17px}
+    .top-title p{display:none}
+    .profile{gap:6px}
+    .profile-card{padding:4px;border:0;background:transparent;box-shadow:none}
+    .profile-info{display:none}
+
+    .sidebar{
+        width:70px;
+    }
+
+    .logo h2,
+    .logo span,
+    .menu a span,
+    .menu-title{
+        display:none;
+    }
+
+    .logo{
+        justify-content:center;
+        padding:15px 5px;
+    }
+
+    .main{
+        margin-left:70px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+}
+
+/* ================= FORENSIC ADDITIONS ================= */
+.hash-box{
+    margin-top:20px;
+    background:#f8fbff;
+    border:1px solid #d9eaf8;
+    border-radius:10px;
+    padding:16px;
+}
+.hash-value{
+    margin-top:8px;
+    padding:10px;
+    background:#eef5fb;
+    border-radius:6px;
+    word-break:break-all;
+    font-family:Consolas,monospace;
+    font-size:12px;
+    color:#164e73;
+}
+.custody-table{
+    width:100%;
+    margin-top:12px;
+}
+.station-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.station-stat{padding:18px;border:1px solid #e4e9f0;border-radius:12px;background:#f8fbff}.station-stat strong{display:block;font-size:24px;margin-top:5px}.close-case-btn{border:0;border-radius:8px;padding:8px 12px;background:#dc3545;color:#fff;cursor:pointer;font-weight:600}.reopen-case-btn{border:0;border-radius:8px;padding:8px 12px;background:#168cff;color:#fff;cursor:pointer;font-weight:600}@media(max-width:800px){.station-summary{grid-template-columns:1fr}}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(7,20,38,.65);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+.modal.show{display:flex;}
+.modal-card{
+    background:white;
+    width:min(700px,100%);
+    max-height:90vh;
+    overflow:auto;
+    border-radius:14px;
+    padding:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+.close-btn{
+    border:0;
+    background:#eef2f6;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+.detail-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+.detail-item{
+    background:#f7f9fc;
+    padding:12px;
+    border-radius:8px;
+}
+.detail-item small{
+    display:block;
+    color:#7b8797;
+    margin-bottom:4px;
+}
+.report-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    padding:18px;
+    margin-top:18px;
+    line-height:1.7;
+}
+.timeline-item{
+    border-left:3px solid #168cff;
+    padding:8px 0 8px 15px;
+    margin:8px 0;
+}
+@media(max-width:700px){
+    .detail-grid{grid-template-columns:1fr;}
+}
+
+.phase-intro{margin-bottom:18px;color:#637083;line-height:1.6}
+.tree-traversal-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tree-traversal-results .phase-output{margin-top:0}
+.tree-traversal-results strong{display:block;margin-bottom:5px;color:#17304f;font-family:Segoe UI,Arial,sans-serif}
+@media(max-width:900px){.tree-traversal-results{grid-template-columns:1fr}}
+.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.phase-panel{min-width:0}
+.phase-panel h4{margin-bottom:8px;color:#17304f}
+.phase-help{margin-bottom:14px;color:#748196;font-size:13px;line-height:1.5}
+.phase-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.phase-form .form-group{min-width:0}
+.phase-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.phase-actions button,.phase-form button{margin:0}
+.phase-message{min-height:22px;margin-top:10px;color:#38516d;font-size:13px}
+.phase-error{color:#b42318}
+.tree-scroll{overflow:auto;padding:16px;background:#f7fbff;border:1px solid #e1eaf3;border-radius:8px}
+.phase-tree,.phase-tree ul{display:flex;justify-content:center;position:relative;list-style:none;padding:18px 0 0;margin:0}
+.phase-tree>ul{padding-top:0}
+.phase-tree li{position:relative;text-align:center;padding:18px 8px 0}
+.phase-tree li::before,.phase-tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:1px solid #9bb4cb}
+.phase-tree li::after{right:auto;left:50%;border-left:1px solid #9bb4cb}
+.phase-tree li:only-child::before,.phase-tree li:only-child::after{display:none}
+.phase-tree li:first-child::before,.phase-tree li:last-child::after{border:0}
+.phase-tree li:last-child::before{border-right:1px solid #9bb4cb;border-radius:0 5px 0 0}
+.phase-tree li:first-child::after{border-radius:5px 0 0 0}
+.phase-tree ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1px solid #9bb4cb}
+.tree-node{display:inline-block;max-width:180px;padding:8px 10px;background:#fff;border:1px solid #c8d8e8;border-radius:6px;color:#183652;font-size:12px;line-height:1.4;white-space:normal}
+.tree-node small{display:block;color:#6e8297;margin-top:2px}
+.phase-output{margin-top:12px;padding:12px;background:#f4f8fc;border-left:3px solid #168cff;border-radius:4px;min-height:42px;color:#23415f;font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.record-list,.adjacency-list{display:grid;gap:8px;margin-top:12px}
+.record-row,.adjacency-row{padding:10px 12px;background:#f7f9fc;border:1px solid #e5eaf0;border-radius:6px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.record-row strong,.adjacency-row strong{color:#17304f}
+.algorithm-note{margin-top:10px;color:#748196;font-size:12px;line-height:1.5}
+.phase3-toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin:16px 0}
+.phase3-toolbar .form-group{min-width:0}
+.phase3-results{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.phase3-results>.card{min-width:0}
+.phase3-results .table-wrap{max-width:100%}
+.phase3-metrics{width:100%;border-collapse:collapse;margin-top:10px}
+.phase3-metrics th,.phase3-metrics td{padding:9px 8px;border-bottom:1px solid #e6ebf1;text-align:left;font-size:12px;vertical-align:top}
+.phase3-metrics th{color:#61738a}
+.phase3-bar{height:7px;min-width:2px;max-width:100%;margin-top:5px;background:#168cff;border-radius:2px}
+.phase3-note{margin-top:12px;padding:12px;background:#f5f8fb;border-left:3px solid #168cff;color:#54677d;font-size:12px;line-height:1.6}
+.phase3-table{min-width:860px}
+.phase3-empty{text-align:center;padding:22px;color:#748196}
+.phase4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.phase4-panel{min-width:0}
+.phase4-panel h4{margin:14px 0 8px;color:#17304f}
+.phase4-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.phase4-fields .form-group{min-width:0}
+.phase4-results{margin-top:14px}
+.phase4-list{display:grid;gap:8px;margin-top:12px}
+.phase4-row{padding:11px 12px;background:#f7f9fc;border:1px solid #e5eaf0;border-radius:6px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.phase4-row strong{color:#17304f}
+.phase4-scroller{max-width:100%;overflow:auto;margin-top:12px}
+.phase4-dp{min-width:100%;border-collapse:collapse;font-size:11px}
+.phase4-dp th,.phase4-dp td{min-width:30px;padding:5px;border:1px solid #e5eaf0;text-align:center}
+.phase4-dp th{position:sticky;left:0;background:#f3f7fb}
+.phase4-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.phase4-check{display:flex;gap:7px;align-items:flex-start;padding:10px;background:#f7f9fc;border:1px solid #e5eaf0;border-radius:6px;font-size:12px;line-height:1.45}
+.phase4-check input{margin-top:2px;accent-color:#168cff}
+.phase4-task{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid #edf0f4;font-size:12px}
+.phase4-footnote{margin-top:12px;padding:11px;background:#f5f8fb;border-left:3px solid #168cff;color:#54677d;font-size:12px;line-height:1.55}
+.database-table-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.database-table-card{padding:12px;background:#f7f9fc;border:1px solid #e5eaf0;border-radius:6px;overflow-wrap:anywhere}
+.database-table-card strong{display:block;color:#17304f;margin-bottom:4px}
+.database-table-card span{color:#718096;font-size:12px;line-height:1.5}
+.database-controls{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;gap:10px;align-items:end;max-width:700px;margin:16px 0}
+.database-controls .form-group{min-width:0}
+.database-result{max-width:100%;overflow:auto}
+.database-result table{min-width:700px}
+@media(max-width:950px){.phase4-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.phase4-fields{grid-template-columns:1fr}.phase4-checks{grid-template-columns:1fr}.database-table-summary{grid-template-columns:1fr}.database-controls{grid-template-columns:1fr}}
+@media(max-width:950px){.phase3-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.phase3-results{grid-template-columns:1fr}}
+@media(max-width:520px){.phase3-toolbar{grid-template-columns:1fr}}
+@media(max-width:900px){.phase-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.phase-form{grid-template-columns:1fr}.phase-tree{justify-content:flex-start}.phase-tree ul{justify-content:flex-start}.tree-node{max-width:140px}}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🛡️
+        </div>
+
+        <div>
+            <h2>DIGITAL FORENSCIS</h2>
+            <span>MANAGEMENT SYSTEM</span>
+        </div>
+
+    </div>
+
+
+    <nav class="menu">
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+        <a class="active"
+           onclick="showPage('dashboard',this)">
+            <div class="icon" aria-hidden="true">📊</div>
+            <span>Dashboard</span>
+        </a>
+
+        <a onclick="showPage('newcase',this)">
+            <div class="icon" aria-hidden="true">➕</div>
+            <span>New Case</span>
+        </a>
+
+        <a onclick="showPage('cases',this)">
+            <div class="icon">▤</div>
+            <span>Cases</span>
+        </a>
+
+        <a onclick="showPage('evidence',this)">
+            <div class="icon" aria-hidden="true">📁</div>
+            <span>Evidence</span>
+        </a>
+
+        <a onclick="showPage('analysis',this)">
+            <div class="icon" aria-hidden="true">🔍</div>
+            <span>Analysis</span>
+        </a>
+
+        <a onclick="showPage('structures',this)">
+            <div class="icon">⑂</div>
+            <span>Case &amp; Evidence Relationships</span>
+        </a>
+
+        <a onclick="showPage('searchSort',this)">
+            <div class="icon">⌕</div>
+            <span>Evidence Search &amp; Organization</span>
+        </a>
+
+        <a onclick="showPage('problemSolving',this)">
+            <div class="icon">◈</div>
+            <span>Investigation Task Planning</span>
+        </a>
+
+        <a onclick="showPage('databaseTables',this)">
+            <div class="icon">▦</div>
+            <span>Stored Case Records</span>
+        </a>
+
+
+        <div class="menu-title">
+            MANAGEMENT
+        </div>
+
+        <a onclick="showPage('reports',this)">
+            <div class="icon">▥</div>
+            <span>Reports</span>
+        </a>
+
+        <a onclick="showPage('archive',this)">
+            <div class="icon">▧</div>
+            <span>All Case Records</span>
+        </a>
+
+        <a onclick="showPage('police',this)">
+            <div class="icon">🚔</div>
+            <span>Police Stations</span>
+        </a>
+
+        <a onclick="showPage('userProfile',this)">
+            <div class="icon" aria-hidden="true">👤</div>
+            <span>User Profile</span>
+        </a>
+
+        <a onclick="showPage('settings',this)">
+            <div class="icon">⚙</div>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+    <div class="top-title">
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <p>
+            Digital Forensics Management System
+        </p>
+
+    </div>
+
+
+    <div class="profile">
+
+        <div class="notification" title="Notifications">
+            🔔
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-icon">
+                👤
+            </div>
+            <div class="profile-info">
+                <strong id="profileName">JOSHLIN</strong>
+                <span id="profileRole">Forensic Investigator</span>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="content">
+
+
+<!-- =====================================================
+     DASHBOARD PAGE
+===================================================== -->
+
+<section id="dashboard" class="page active">
+
+    <div class="hero">
+
+        <h2>
+            Welcome to Digital Forensics Management System
+        </h2>
+
+        <p>
+            Securely manage cyber crime cases, digital evidence,
+            forensic analysis and investigation reports from one
+            centralized platform.
+        </p>
+
+        <button onclick="showPageById('newcase')">
+            ＋ Register New Case
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>Total Cases</p>
+            <h2 id="totalCases">12</h2>
+        </div>
+
+        <div class="stat">
+            <p>Open Cases</p>
+            <h2>5</h2>
+        </div>
+
+        <div class="stat">
+            <p>Total Evidence</p>
+            <h2>28</h2>
+        </div>
+
+        <div class="stat">
+            <p>Pending Analysis</p>
+            <h2>3</h2>
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <!-- RECENT CASES -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3>
+                    📁 Recent Cases
+                </h3>
+
+                <span class="blue">
+                    View All
+                </span>
+
+            </div>
+
+
+            <div class="search">
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search case..."
+                    onkeyup="searchCases()">
+
+                <button onclick="searchCases()">
+                    🔎 Search
+                </button>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th onclick="sortCases('id')">
+                                Case ID ↕
+                            </th>
+
+                            <th onclick="sortCases('type')">
+                                Crime Type ↕
+                            </th>
+
+                            <th>
+                                Device
+                            </th>
+
+                            <th onclick="sortCases('status')">
+                                Status ↕
+                            </th>
+
+                            <th onclick="sortCases('date')">
+                                Date ↕
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="caseTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVITY -->
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3>
+                    🕐 Recent Activity
+                </h3>
+
+            </div>
+
+
+            <div class="activity">
+
+                <div class="activity-icon">
+                    📁
+                </div>
+
+                <div>
+                    <strong>
+                        New case registered
+                    </strong>
+
+                    <p>
+                        DF-0012 created
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="activity">
+
+                <div class="activity-icon">
+                    📎
+                </div>
+
+                <div>
+                    <strong>
+                        Evidence uploaded
+                    </strong>
+
+                    <p>
+                        Screenshot added
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="activity">
+
+                <div class="activity-icon">
+                    🔍
+                </div>
+
+                <div>
+                    <strong>
+                        Analysis started
+                    </strong>
+
+                    <p>
+                        Evidence analysis running
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="activity">
+
+                <div class="activity-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>
+                        Case completed
+                    </strong>
+
+                    <p>
+                        DF-0009 closed
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+        <div class="card-title"><h3>🌳 Latest Tree Traversal</h3></div>
+        <p class="phase-help">The most recent binary-tree traversal is also reported here.</p>
+        <div id="phase2DashboardOutput" class="phase-output" aria-live="polite">Run a tree traversal in Case &amp; Evidence Relationships to see its result here.</div>
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <h3>
+                ⚡ Quick Actions
+            </h3>
+
+        </div>
+
+
+        <div class="quick">
+
+            <button onclick="showPageById('newcase')">
+
+                <strong>
+                    ＋ Register New Case
+                </strong>
+
+                <span>
+                    Create a new case
+                </span>
+
+            </button>
+
+
+            <button onclick="showPageById('evidence')">
+
+                <strong>
+                    📁 Add Evidence
+                </strong>
+
+                <span>
+                    Upload digital evidence
+                </span>
+
+            </button>
+
+
+            <button onclick="showPageById('analysis')">
+
+                <strong>
+                    🔍 Start Analysis
+                </strong>
+
+                <span>
+                    Analyze evidence
+                </span>
+
+            </button>
+
+
+            <button onclick="showPageById('reports')">
+
+                <strong>
+                    📄 Generate Report
+                </strong>
+
+                <span>
+                    Create forensic report
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEW CASE
+===================================================== -->
+
+<section id="newcase" class="page">
+
+    <div class="card form-card">
+
+        <div class="card-title">
+
+            <h3>
+                ＋ Register New Case
+            </h3>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>
+                    Case ID
+                </label>
+
+                <input
+                    id="caseId"
+                    placeholder="Example: DF-0013">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Complainant Name
+                </label>
+
+                <input
+                    id="complainant"
+                    placeholder="Enter name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Contact Number
+                </label>
+
+                <input
+                    id="phone"
+                    placeholder="Enter phone number">
+
+            </div>
+
+
+            <div class="form-group">
+                <label>Police Station Name</label>
+                <input id="policeStation" placeholder="Example: Cyber Crime Police Station">
+            </div>
+
+            <div class="form-group">
+                <label>Investigating Officer</label>
+                <input id="stationOfficer" placeholder="Officer name">
+            </div>
+
+            <div class="form-group">
+                <label>Crime Type</label>
+
+                <select id="crimeType">
+
+                    <option value="">
+                        Select Crime Type
+                    </option>
+
+                    <option>
+                        Cyber Fraud
+                    </option>
+
+                    <option>
+                        Cyber Bullying
+                    </option>
+
+                    <option>
+                        Data Theft
+                    </option>
+
+                    <option>
+                        Identity Theft
+                    </option>
+
+                    <option>
+                        Malware
+                    </option>
+
+                    <option>
+                        Hacking
+                    </option>
+
+                    <option>
+                        Online Harassment
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Date of Incident
+                </label>
+
+                <input
+                    type="date"
+                    id="incidentDate">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Time of Incident
+                </label>
+
+                <input
+                    type="time"
+                    id="incidentTime">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Device
+                </label>
+
+                <select id="device">
+
+                    <option>
+                        Mobile
+                    </option>
+
+                    <option>
+                        Laptop
+                    </option>
+
+                    <option>
+                        Desktop
+                    </option>
+
+                    <option>
+                        Tablet
+                    </option>
+
+                    <option>
+                        Server
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Priority
+                </label>
+
+                <select id="priority">
+
+                    <option>
+                        Low
+                    </option>
+
+                    <option selected>
+                        Medium
+                    </option>
+
+                    <option>
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Incident Description
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe the incident..."></textarea>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="registerCase()">
+
+            Register Case
+
+        </button>
+
+
+        <button
+            class="secondary-btn"
+            onclick="clearForm()">
+
+            Clear
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CASES
+===================================================== -->
+
+<section id="cases" class="page">
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <h3>
+                📁 Case Management
+            </h3>
+
+            <button
+                class="primary-btn"
+                style="margin:0"
+                onclick="showPageById('newcase')">
+
+                ＋ New Case
+
+            </button>
+
+        </div>
+
+
+        <div class="search">
+
+            <input
+                id="caseSearch"
+                placeholder="Search Case ID or Crime Type..."
+                onkeyup="searchAllCases()">
+
+            <button onclick="searchAllCases()">
+                🔎 Search
+            </button>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Case ID
+                        </th>
+
+                        <th>
+                            Crime Type
+                        </th>
+
+                        <th>
+                            Device
+                        </th>
+
+                        <th>
+                            Police Station
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="allCaseTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EVIDENCE
+===================================================== -->
+
+<section id="evidence" class="page">
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <h3>
+                📁 Digital Evidence Management
+            </h3>
+
+        </div>
+
+
+        <div class="upload-box">
+
+            <div class="big">
+                📤
+            </div>
+
+            <h3>
+                Upload Digital Evidence
+            </h3>
+
+            <p>
+                Upload screenshots, documents, logs, images or forensic files.
+            </p>
+
+            <input
+                type="file"
+                id="evidenceFile">
+
+            <br>
+
+            <button
+                class="primary-btn"
+                onclick="uploadEvidence()">
+
+                Upload Evidence
+
+            </button>
+
+        </div>
+
+
+        <div class="ds-box">
+
+            <h3>
+                Evidence Records
+            </h3>
+
+            <div id="evidenceList">
+
+                <div class="ds-item">
+                    📄 Screenshot_DF0012.png
+                </div>
+
+                <div class="ds-item">
+                    📄 Browser_Log.txt
+                </div>
+
+                <div class="ds-item">
+                    📄 Mobile_Data.pdf
+                </div>
+
+            </div>
+
+            <div class="hash-box">
+                <h3>🔐 SHA-256 Evidence Verification</h3>
+                <p style="margin-top:6px;color:#7c8898">
+                    Every uploaded evidence file gets a SHA-256 hash to verify integrity.
+                </p>
+                <div id="latestHash" class="hash-value">No new evidence hashed yet.</div>
+            </div>
+
+            <div class="ds-box">
+                <h3>📋 Chain of Custody</h3>
+                <p style="margin-top:6px;color:#7c8898">
+                    Tracks who handled the evidence and what action was performed.
+                </p>
+                <div class="table-wrap">
+                    <table class="custody-table">
+                        <thead>
+                            <tr>
+                                <th>Evidence</th>
+                                <th>Action</th>
+                                <th>User</th>
+                                <th>Date & Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="custodyList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ANALYSIS
+===================================================== -->
+
+<section id="analysis" class="page">
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <h3>
+                🔍 Evidence Analysis
+            </h3>
+
+        </div>
+
+
+        <p>
+            Pending evidence is processed using a Queue
+            (FIFO - First In First Out).
+        </p>
+
+
+        <div class="ds-box">
+
+            <h3>
+                Analysis Queue
+            </h3>
+
+            <div id="queueList">
+
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="processQueue()">
+
+                Process Next Evidence
+
+            </button>
+
+        </div>
+
+
+        <div class="ds-box">
+
+            <h3>
+                Investigation Stack
+            </h3>
+
+            <p style="margin-top:8px">
+                Investigation actions are stored using Stack
+                (LIFO - Last In First Out).
+            </p>
+
+            <div id="stackList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     REPORTS
+===================================================== -->
+
+<section id="reports" class="page">
+    <div class="card">
+        <div class="card-title"><h3>📄 Forensic Reports</h3></div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Select Case</label>
+                <select id="reportCaseSelect" onchange="previewReport()"></select>
+            </div>
+            <div class="form-group">
+                <label>Report Type</label>
+                <select id="reportType" onchange="previewReport()">
+                    <option value="complete">Complete Forensic Report</option>
+                    <option value="evidence">Evidence Report</option>
+                    <option value="summary">Investigation Summary</option>
+                </select>
+            </div>
+        </div>
+        <div id="reportPreview" class="report-box">
+            <h3>Forensic Report Preview</h3>
+            <p>Select a case to view the report.</p>
+        </div>
+        <button class="primary-btn" onclick="generateReport()">📄 Generate Report</button>
+        <button class="secondary-btn" onclick="downloadReport()">⬇ Download Report</button>
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     ARCHIVE
+===================================================== -->
+
+<section id="archive" class="page">
+    <div class="card">
+        <div class="card-title"><h3>📁 All Case Records</h3></div>
+        <p>View every case, including open, under-analysis, and closed investigations.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Case ID</th><th>Crime Type</th><th>Device</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="archiveTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- =====================================================
+     POLICE STATION TRACKING
+===================================================== -->
+<section id="police" class="page">
+    <div class="card">
+        <div class="card-title">
+            <h3>🚔 Police Station Case Tracking</h3>
+            <button class="primary-btn" style="margin:0" onclick="showPageById('newcase')">＋ Assign New Case</button>
+        </div>
+        <p style="margin-bottom:18px;color:#667085">Track the police station handling each case and close the case when the investigation is completed.</p>
+        <div class="form-grid">
+            <div class="form-group"><label>Filter by Police Station</label><select id="stationFilter" onchange="renderPoliceStations()"><option value="">All Police Stations</option></select></div>
+            <div class="form-group"><label>Filter by Case Status</label><select id="stationStatusFilter" onchange="renderPoliceStations()"><option value="">All Status</option><option value="Open">Open</option><option value="Analysis">Analysis</option><option value="Closed">Closed</option></select></div>
+        </div>
+        <div class="station-summary" id="stationSummary"></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Case ID</th><th>Police Station</th><th>Officer</th><th>Crime Type</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="policeCaseTable"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section id="structures" class="page">
+    <p class="phase-intro">Explore investigation cases and evidence with a binary tree, unique evidence IDs with a binary search tree, and artifact relationships with an adjacency-list graph.</p>
+
+    <div class="phase-grid">
+        <div class="card phase-panel">
+            <div class="card-title"><h3>🌳 Case &amp; Category Binary Tree</h3></div>
+            <p class="phase-help">Each node has at most two children. Add a case or evidence category to an empty left or right branch.</p>
+            <div id="phaseTreeCanvas" class="tree-scroll" aria-label="Binary tree visualization"></div>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseTreeParent">Parent node</label><select id="phaseTreeParent"></select></div>
+                <div class="form-group"><label for="phaseTreeSide">Branch</label><select id="phaseTreeSide"><option value="left">Left</option><option value="right">Right</option></select></div>
+                <div class="form-group"><label for="phaseTreeLabel">New node label</label><input id="phaseTreeLabel" maxlength="70" placeholder="Example: Cloud Backup"></div>
+                <div class="form-group"><label for="phaseTreeType">Node type</label><select id="phaseTreeType"><option>Investigation case</option><option>Evidence category</option><option>Digital artifact</option></select></div>
+            </div>
+            <button class="primary-btn" onclick="addPhaseTreeNode()">＋ Add Tree Node</button>
+            <div class="phase-actions">
+                <button class="primary-btn" onclick="runAllPhaseTreeTraversals()">Run All Traversals</button>
+                <button class="secondary-btn" onclick="runPhaseTreeTraversal('inorder')">Inorder</button>
+                <button class="secondary-btn" onclick="runPhaseTreeTraversal('preorder')">Preorder</button>
+                <button class="secondary-btn" onclick="runPhaseTreeTraversal('postorder')">Postorder</button>
+            </div>
+            <div id="phaseTreeResult" class="phase-output" aria-live="polite">Choose a traversal to list its visit order.</div>
+            <div class="tree-traversal-results" aria-live="polite">
+                <div id="phaseTreePreorderResult" class="phase-output"><strong>Preorder</strong><span>Not run yet.</span></div>
+                <div id="phaseTreeInorderResult" class="phase-output"><strong>Inorder</strong><span>Not run yet.</span></div>
+                <div id="phaseTreePostorderResult" class="phase-output"><strong>Postorder</strong><span>Not run yet.</span></div>
+            </div>
+            <p class="algorithm-note">Inorder visits left, root, right; preorder visits root first; postorder visits the root last.</p>
+        </div>
+
+        <div class="card phase-panel">
+            <div class="card-title"><h3>🔎 Evidence ID Binary Search Tree</h3></div>
+            <p class="phase-help">Records are ordered by unique evidence ID. A search compares each ID and follows only the matching side.</p>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseEvidenceId">Evidence ID</label><input id="phaseEvidenceId" maxlength="24" placeholder="EV-1042"></div>
+                <div class="form-group"><label for="phaseEvidenceCase">Related case ID</label><input id="phaseEvidenceCase" maxlength="24" value="DF-0012"></div>
+                <div class="form-group"><label for="phaseEvidenceName">Evidence record</label><input id="phaseEvidenceName" maxlength="70" placeholder="Encrypted chat export"></div>
+                <div class="form-group"><label for="phaseEvidenceStorage">Device / storage</label><input id="phaseEvidenceStorage" maxlength="50" placeholder="Mobile handset"></div>
+            </div>
+            <button class="primary-btn" onclick="addPhaseEvidence()">＋ Insert Evidence</button>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseEvidenceSearch">Search evidence ID</label><input id="phaseEvidenceSearch" maxlength="24" placeholder="EV-1042"></div>
+                <button class="secondary-btn" onclick="searchPhaseEvidence()">Search BST</button>
+            </div>
+            <div id="phaseEvidenceResult" class="phase-output" aria-live="polite">Sample evidence records are ordered below by inorder traversal.</div>
+            <div id="phaseEvidenceRecords" class="record-list"></div>
+            <p class="algorithm-note">Expected search time is O(log n) for a balanced tree; a skewed tree can take O(n). Duplicate IDs are rejected.</p>
+        </div>
+
+        <div class="card phase-panel">
+            <div class="card-title"><h3>🕸️ Artifact Relationship Graph</h3></div>
+            <p class="phase-help">Undirected connections represent relationships between cases, evidence files, devices, and digital artifacts.</p>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseGraphNodeId">Node ID</label><input id="phaseGraphNodeId" maxlength="30" placeholder="DEV-MOB-12"></div>
+                <div class="form-group"><label for="phaseGraphNodeLabel">Description</label><input id="phaseGraphNodeLabel" maxlength="70" placeholder="Seized Android handset"></div>
+                <div class="form-group"><label for="phaseGraphNodeType">Node type</label><select id="phaseGraphNodeType"><option>Investigation case</option><option>Evidence file</option><option>Storage device</option><option>Digital artifact</option></select></div>
+                <button class="primary-btn" onclick="addPhaseGraphNode()">＋ Add Graph Node</button>
+            </div>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseGraphFrom">Connect from</label><select id="phaseGraphFrom"></select></div>
+                <div class="form-group"><label for="phaseGraphTo">Connect to</label><select id="phaseGraphTo"></select></div>
+                <button class="secondary-btn" onclick="connectPhaseGraphNodes()">Connect Nodes</button>
+            </div>
+            <div id="phaseGraphList" class="adjacency-list"></div>
+        </div>
+
+        <div class="card phase-panel">
+            <div class="card-title"><h3>🧭 Explore Related Evidence</h3></div>
+            <p class="phase-help">BFS explores neighbors level by level; DFS follows one branch as far as possible before backtracking.</p>
+            <div class="phase-form">
+                <div class="form-group"><label for="phaseGraphStart">Starting node</label><select id="phaseGraphStart"></select></div>
+            </div>
+            <div class="phase-actions">
+                <button class="primary-btn" onclick="traversePhaseGraph('bfs')">Run BFS</button>
+                <button class="secondary-btn" onclick="traversePhaseGraph('dfs')">Run DFS</button>
+            </div>
+            <div id="phaseGraphResult" class="phase-output" aria-live="polite">Choose a starting node and run BFS or DFS.</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     SEARCHING AND SORTING
+===================================================== -->
+<section id="searchSort" class="page">
+    <div class="card">
+        <div class="card-title"><h3>🔎 Evidence Searching</h3></div>
+        <p class="phase-help">Search the shared evidence register by ID, file name, investigator, or case. Linear search supports partial text; binary search performs an exact ID match.</p>
+        <div class="phase3-toolbar">
+            <div class="form-group"><label for="phase3SearchAlgorithm">Algorithm</label><select id="phase3SearchAlgorithm" onchange="updatePhase3SearchFields()"><option value="linear">Linear Search</option><option value="binary">Binary Search</option></select></div>
+            <div class="form-group"><label for="phase3SearchField">Search by</label><select id="phase3SearchField"><option value="id">Evidence ID</option><option value="fileName">File name</option><option value="investigator">Investigator</option><option value="caseId">Case ID</option></select></div>
+            <div class="form-group"><label for="phase3SearchQuery">Search value</label><input id="phase3SearchQuery" maxlength="100" placeholder="EV-1042 or a file name"></div>
+            <button class="primary-btn" onclick="runPhase3Search()">Run Search</button>
+        </div>
+        <div id="phase3SearchMessage" class="phase-output" aria-live="polite">Select a search method and enter a value.</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><h3>↕ Evidence Sorting</h3></div>
+        <p class="phase-help">Insertion Sort supports date, priority, and file size. Merge Sort supports evidence ID, date, and file size.</p>
+        <div class="phase3-toolbar">
+            <div class="form-group"><label for="phase3SortAlgorithm">Algorithm</label><select id="phase3SortAlgorithm" onchange="updatePhase3SortFields()"><option value="insertion">Insertion Sort</option><option value="merge">Merge Sort</option></select></div>
+            <div class="form-group"><label for="phase3SortField">Sort by</label><select id="phase3SortField"><option value="dateCollected">Date collected</option><option value="priority">Priority</option><option value="fileSizeBytes">File size</option><option value="id">Evidence ID</option></select></div>
+            <div class="form-group"><label for="phase3SortOrder">Order</label><select id="phase3SortOrder"><option value="ascending">Ascending</option><option value="descending">Descending</option></select></div>
+            <button class="primary-btn" onclick="runPhase3Sort()">Sort Records</button>
+        </div>
+        <div id="phase3SortMessage" class="phase-output" aria-live="polite">Choose an algorithm, field, and order.</div>
+        <div class="table-wrap" style="margin-top:14px">
+            <table class="phase3-table">
+                <thead><tr><th>Evidence ID</th><th>File name</th><th>Case ID</th><th>File type</th><th>Date collected</th><th>File size</th><th>Investigator</th><th>Priority</th><th>Status</th></tr></thead>
+                <tbody id="phase3EvidenceTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="phase3-results">
+        <div class="card">
+            <div class="card-title"><h3>📊 Performance Comparison</h3></div>
+            <p class="phase-help">Comparison counts are measured directly by each implementation. Timing is shown only for collections large enough to make browser timing meaningful.</p>
+            <div class="table-wrap">
+                <table class="phase3-metrics">
+                    <thead><tr><th>Algorithm</th><th>Comparisons</th><th>Time</th><th>Worst-case complexity</th></tr></thead>
+                    <tbody id="phase3MetricsBody"></tbody>
+                </table>
+            </div>
+            <p class="phase3-note">Binary Search requires evidence IDs to be sorted first. This page uses Merge Sort to prepare a correctly ascending ID array before searching, and reports the search comparisons separately from the preparation comparisons.</p>
+        </div>
+        <div class="card">
+            <div class="card-title"><h3>Algorithm Notes</h3></div>
+            <div class="phase3-note"><strong>Linear Search, O(n):</strong> examines records one by one and can search any supported field.</div>
+            <div class="phase3-note"><strong>Binary Search, O(log n):</strong> halves a sorted ID range at each comparison; unsorted data invalidates its result.</div>
+            <div class="phase3-note"><strong>Insertion Sort, O(n²):</strong> inserts each record into its correct place in the sorted prefix; useful for small or nearly sorted data.</div>
+            <div class="phase3-note"><strong>Merge Sort, O(n log n):</strong> recursively sorts halves and merges them; useful for larger evidence collections.</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     ALGORITHMIC PROBLEM SOLVING
+===================================================== -->
+<section id="problemSolving" class="page">
+    <p class="phase-intro"><strong>Phase 4 – Digital Forensics Algorithm Lab:</strong> apply greedy selection, 0/1 dynamic programming, and backtracking to evidence triage, limited analysis time, and investigator assignments. The evidence register supplies the records; scores and assignments are educational examples, not forensic findings.</p>
+    <div class="phase4-grid">
+        <div class="card phase4-panel">
+            <div class="card-title"><h3>⚡ Greedy Evidence Triage</h3></div>
+            <p class="phase-help">Score = case urgency + evidence relevance + processing risk. With a time budget, choose the eligible record with the highest score-per-minute ratio, skipping records that do not fit.</p>
+            <div class="phase4-fields">
+                <div class="form-group"><label for="phase4GreedyBudget">Processing budget (minutes, optional)</label><input id="phase4GreedyBudget" type="number" min="1" max="1440" step="1" placeholder="Blank means no limit"></div>
+            </div>
+            <button class="primary-btn" onclick="runPhase4Greedy()">Run Greedy Triage</button>
+            <div id="phase4GreedySummary" class="phase-output" aria-live="polite">Run triage to rank current evidence records.</div>
+            <div id="phase4GreedyResults" class="phase4-results"></div>
+            <div class="phase4-footnote"><strong>Limitation:</strong> greedy selection is fast and explainable but locally optimal; score-per-minute choices can miss the globally best combination. A skipped task is not proof of low evidentiary value.</div>
+            <p class="algorithm-note">This implementation uses insertion-based ranking: O(n²) worst-case time and O(n) extra space.</p>
+        </div>
+
+        <div class="card phase4-panel">
+            <div class="card-title"><h3>🎒 Dynamic Programming Budget</h3></div>
+            <p class="phase-help">Each evidence task is a 0/1 item: process it once or not at all. Costs and investigation-value scores are derived from the current evidence and case metadata.</p>
+            <div class="phase4-fields">
+                <div class="form-group"><label for="phase4KnapsackBudget">Maximum processing time (minutes)</label><input id="phase4KnapsackBudget" type="number" min="1" max="240" step="1" value="12"></div>
+            </div>
+            <button class="primary-btn" onclick="runPhase4Knapsack()">Optimize Evidence Budget</button>
+            <div id="phase4KnapsackSummary" class="phase-output" aria-live="polite">Enter an integer budget from 1 to 240 minutes.</div>
+            <div id="phase4KnapsackSelection" class="phase4-results"></div>
+            <h4>DP table: maximum value by task prefix and time budget</h4>
+            <div id="phase4DpTable" class="phase4-scroller"></div>
+            <div class="phase4-footnote">Recurrence: <code>DP[i][t] = DP[i-1][t]</code> when task i is too costly; otherwise <code>max(DP[i-1][t], value[i] + DP[i-1][t-cost[i]])</code>. Complexity: O(nW) time and O(nW) space.</div>
+        </div>
+
+        <div class="card phase4-panel">
+            <div class="card-title"><h3>🧩 Backtracking Investigator Assignment</h3></div>
+            <p class="phase-help">Assign every current evidence task to an available investigator who has all required skills and remains under the per-investigator task limit.</p>
+            <div class="phase4-fields">
+                <div class="form-group"><label for="phase4TaskLimit">Maximum tasks per investigator</label><input id="phase4TaskLimit" type="number" min="1" max="20" step="1" value="2"></div>
+            </div>
+            <h4>Available investigators</h4>
+            <div id="phase4Investigators" class="phase4-checks"></div>
+            <button class="primary-btn" onclick="runPhase4Assignment()">Find Valid Assignment</button>
+            <div id="phase4AssignmentSummary" class="phase-output" aria-live="polite">Select available investigators and run the assignment.</div>
+            <div id="phase4AssignmentResults" class="phase4-results"></div>
+            <div class="phase4-footnote"><strong>Rejected branches:</strong> unavailable investigators, missing skills, and full task capacity are logged. Worst-case complexity is O(I<sup>T</sup>), where T is the task count and I is the investigator count.</div>
+        </div>
+
+        <div class="card phase4-panel">
+            <div class="card-title"><h3>📌 Sample Planning Data</h3></div>
+            <p class="phase-help">Evidence records come from Phases 2 and 3. Task cost is estimated as one minute per 50 MiB (minimum one minute); sample skill needs are inferred from the evidence description.</p>
+            <div id="phase4TaskList" class="phase4-list"></div>
+            <p class="algorithm-note">Priority, urgency, relevance, risk, and value are transparent teaching heuristics. Confirm all operational decisions with the case team.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     DATABASE TABLES
+===================================================== -->
+<section id="databaseTables" class="page">
+    <div class="card">
+        <div class="card-title"><h3>🗄️ Stored Case Records</h3></div>
+        <p class="phase-help">Live local database view. Cases and evidence from this browser are synchronized to SQLite when the Python backend is running.</p>
+        <div id="databaseConnectionStatus" class="phase-output" role="status" aria-live="polite">Checking backend connection...</div>
+        <div id="databaseTableSummaries" class="database-table-summary"></div>
+        <div class="database-controls">
+            <div class="form-group"><label for="databaseTableSelect">Select database table</label><select id="databaseTableSelect"><option value="">Connect to backend to list tables</option></select></div>
+            <button class="primary-btn" onclick="loadSelectedDatabaseTable()">Show Table Records</button>
+            <button class="secondary-btn" onclick="refreshDatabaseView()">Sync &amp; Refresh</button>
+        </div>
+        <div id="databaseTableMessage" class="phase-output">Choose a table to view its stored rows.</div>
+        <div id="databaseTableOutput" class="table-wrap database-result" style="margin-top:14px"></div>
+        <p class="phase3-note">The backend is bound to this computer only. Tables are created in <code>digital_forensics.db</code>. This table viewer is for project demonstration; do not put real confidential case data into this sample application.</p>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     USER PROFILE
+===================================================== -->
+<section id="userProfile" class="page">
+    <div class="card">
+        <div class="card-title"><h3>👤 User Profile</h3></div>
+        <p class="phase-help">Maintain the investigator details displayed in the application. This local profile is not an authentication account.</p>
+        <div class="form-grid">
+            <div class="form-group"><label for="userFullName">Full name</label><input id="userFullName" maxlength="80" placeholder="Enter your name" required></div>
+            <div class="form-group"><label for="userRole">Role</label><select id="userRole"><option>Forensic Investigator</option><option>Administrator</option><option>Evidence Analyst</option><option>Case Officer</option></select></div>
+            <div class="form-group"><label for="userEmail">Email address</label><input id="userEmail" type="email" maxlength="120" placeholder="name@example.com"></div>
+            <div class="form-group"><label for="userPhone">Contact number</label><input id="userPhone" type="tel" maxlength="24" placeholder="Optional"></div>
+            <div class="form-group full"><label for="userPoliceStation">Police station / unit</label><input id="userPoliceStation" maxlength="100" placeholder="Optional"></div>
+        </div>
+        <button class="primary-btn" onclick="saveUserProfile()">💾 Save Profile</button>
+        <p id="userProfileMessage" class="phase-message" role="status" aria-live="polite"></p>
+    </div>
+    <div class="card">
+        <div class="card-title"><h3>Profile Summary</h3></div>
+        <div id="userProfileSummary" class="detail-grid"></div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     SETTINGS
+===================================================== -->
+
+<section id="settings" class="page">
+    <div class="card">
+        <div class="card-title"><h3>⚙️ System Settings</h3></div>
+        <div class="form-grid">
+            <div class="form-group"><label>System Name</label><input id="systemName" value="Digital Forensics Management System"></div>
+            <div class="form-group"><label>Administrator Name</label><input id="adminName" value="JOSHLIN" placeholder="Enter your name"></div>
+            <div class="form-group"><label>Case ID Prefix</label><input id="casePrefix" value="DF-"></div>
+            <div class="form-group"><label>Default Priority</label><select id="defaultPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+        </div>
+        <button class="primary-btn" onclick="saveSettings()">💾 Save Settings</button>
+        <p id="settingsMessage" style="margin-top:15px;font-weight:600;"></p>
+    </div>
+</section>
+
+
+</div>
+
+
+<div class="footer">
+
+    © 2026 Digital Forensics Management System
+
+</div>
+
+
+<!-- CASE DETAILS MODAL -->
+<div id="caseModal" class="modal" onclick="closeCaseModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+            <h2>📁 Case Details</h2>
+            <button class="close-btn" onclick="closeCaseModal()">×</button>
+        </div>
+        <div id="caseDetails"></div>
+    </div>
+</div>
+
+</main>
+
+
+
+<script>
+
+const DATABASE_API_BASE="http://127.0.0.1:8000/api";
+let userProfile={
+    userId:"USER-001",
+    name:localStorage.getItem("dfmsAdminName")||"JOSHLIN",
+    role:"Forensic Investigator",
+    email:"",
+    phone:"",
+    policeStation:""
+};
+try{
+    const savedUserProfile=JSON.parse(localStorage.getItem("dfmsUserProfile")||"null");
+    if(savedUserProfile && typeof savedUserProfile==="object") userProfile={...userProfile,...savedUserProfile};
+}catch(error){console.warn("Could not load saved user profile",error);}
+
+/* =====================================================
+   CASE DATA
+===================================================== */
+
+let evidenceRecords = [];
+
+let cases = [
+
+    {
+        id:"DF-0012",
+        type:"Cyber Fraud",
+        device:"Mobile",
+        policeStation:"Cyber Crime Police Station",
+        stationOfficer:"Officer A",
+        status:"Open",
+        date:"2026-10-06"
+    },
+
+    {
+        id:"DF-0011",
+        type:"Cyber Bullying",
+        device:"Laptop",
+        policeStation:"Central Police Station",
+        stationOfficer:"Officer B",
+        status:"Analysis",
+        date:"2026-10-05"
+    },
+
+    {
+        id:"DF-0010",
+        type:"Data Theft",
+        device:"Desktop",
+        policeStation:"District Cyber Crime Cell",
+        stationOfficer:"Officer C",
+        status:"Open",
+        date:"2026-10-03"
+    },
+
+    {
+        id:"DF-0009",
+        type:"Identity Theft",
+        device:"Mobile",
+        policeStation:"Cyber Crime Police Station",
+        stationOfficer:"Officer D",
+        status:"Closed",
+        date:"2026-09-30"
+    },
+
+    {
+        id:"DF-0008",
+        type:"Malware",
+        device:"Laptop",
+        policeStation:"Central Police Station",
+        stationOfficer:"Officer E",
+        status:"Analysis",
+        date:"2026-09-28"
+    }
+
+];
+
+
+const savedCases=localStorage.getItem("dfmsCases");
+if(savedCases){try{const parsed=JSON.parse(savedCases);if(Array.isArray(parsed)&&parsed.length)cases=parsed;}catch(error){console.warn("Could not load saved cases",error);}}
+
+/* =====================================================
+   LINKED LIST
+===================================================== */
+
+class Node{
+
+    constructor(data){
+
+        this.data=data;
+        this.next=null;
+
+    }
+
+}
+
+
+class LinkedList{
+
+    constructor(){
+
+        this.head=null;
+
+    }
+
+
+    add(data){
+
+        let newNode=new Node(data);
+
+        if(this.head===null){
+
+            this.head=newNode;
+            return;
+
+        }
+
+        let current=this.head;
+
+        while(current.next!==null){
+
+            current=current.next;
+
+        }
+
+        current.next=newNode;
+
+    }
+
+}
+
+
+let caseLinkedList=new LinkedList();
+
+
+cases.forEach(function(item){
+
+    caseLinkedList.add(item);
+
+});
+/* =====================================================
+   BINARY SEARCH TREE
+===================================================== */
+
+class TreeNode{
+
+    constructor(caseId){ 
+
+        this.caseId=caseId;
+        this.left=null;
+        this.right=null;
+
+    }
+
+}
+
+
+class BinarySearchTree{
+
+    constructor(){
+
+        this.root=null;
+
+    }
+
+
+    insert(caseId){
+
+        let newNode=new TreeNode(caseId);
+
+        if(this.root===null){
+
+            this.root=newNode;
+            return;
+
+        }
+
+        let current=this.root;
+
+        while(true){
+
+            if(caseId < current.caseId){
+
+                if(current.left===null){
+
+                    current.left=newNode;
+                    return;
+
+                }
+
+                current=current.left;
+
+            }
+            else{
+
+                if(current.right===null){
+
+                    current.right=newNode;
+                    return;
+
+                }
+
+                current=current.right;
+
+            }
+
+        }
+
+    }
+
+
+    /* PREORDER
+       Root → Left → Right
+    */
+
+    preorder(node=this.root,result=[]){
+
+        if(node===null){
+
+            return result;
+
+        }
+
+        result.push(node.caseId);
+
+        this.preorder(node.left,result);
+
+        this.preorder(node.right,result);
+
+        return result;
+
+    }
+
+
+    /* INORDER
+       Left → Root → Right
+    */
+
+    inorder(node=this.root,result=[]){
+
+        if(node===null){
+
+            return result;
+
+        }
+
+        this.inorder(node.left,result);
+
+        result.push(node.caseId);
+
+        this.inorder(node.right,result);
+
+        return result;
+
+    }
+
+
+    /* POSTORDER
+       Left → Right → Root
+    */
+
+    postorder(node=this.root,result=[]){
+
+        if(node===null){
+
+            return result;
+
+        }
+
+        this.postorder(node.left,result);
+
+        this.postorder(node.right,result);
+
+        result.push(node.caseId);
+
+        return result;
+
+    }
+
+}
+
+
+/* Create Binary Search Tree */
+
+let caseTree=new BinarySearchTree();
+
+
+/* Insert existing Case IDs into Tree */
+
+cases.forEach(function(item){
+
+    let caseNumber=parseInt(
+        item.id.replace("DF-","")
+    );
+
+    caseTree.insert(caseNumber);
+
+});
+
+cases.forEach(function(item){
+
+    let caseNumber=parseInt(
+        item.id.replace("DF-","")
+    );
+
+    caseTree.insert(caseNumber);
+
+});
+/* =====================================================
+   BINARY TREE TRAVERSALS
+===================================================== */
+
+function showPreorder(){
+
+    let result=caseTree.preorder();
+
+    document.getElementById("treeResult").innerText =
+        "Preorder: " + result.join(" → ");
+
+}
+
+
+function showInorder(){
+
+    let result=caseTree.inorder();
+
+    document.getElementById("treeResult").innerText =
+        "Inorder: " + result.join(" → ");
+
+}
+
+
+function showPostorder(){
+
+    let result=caseTree.postorder();
+
+    document.getElementById("treeResult").innerText =
+        "Postorder: " + result.join(" → ");
+
+}
+/* =====================================================
+   STACK
+===================================================== */
+
+let investigationStack=[];
+
+
+function pushStack(action){
+
+    investigationStack.push(action);
+
+}
+
+
+function popStack(){
+
+    return investigationStack.pop();
+
+}
+
+
+pushStack("Case registered");
+pushStack("Evidence uploaded");
+pushStack("Analysis started");
+
+
+/* =====================================================
+   QUEUE
+===================================================== */
+
+let analysisQueue=[
+    "DF-0011",
+    "DF-0008"
+];
+
+
+function enqueue(caseId){
+
+    analysisQueue.push(caseId);
+
+}
+
+
+function dequeue(){
+
+    return analysisQueue.shift();
+
+}
+
+
+/* =====================================================
+   PHASE 2: BINARY TREE, EVIDENCE BST, AND GRAPH
+===================================================== */
+
+class PhaseTreeNode{
+    constructor(id,label,type){
+        this.id=id;
+        this.label=label;
+        this.type=type;
+        this.left=null;
+        this.right=null;
+    }
+}
+
+class CaseCategoryBinaryTree{
+    constructor(root=null){this.root=root;}
+
+    find(id,node=this.root){
+        if(!node) return null;
+        if(node.id===id) return node;
+        return this.find(id,node.left) || this.find(id,node.right);
+    }
+
+    insert(parentId,side,label,type,id){
+        const parent=this.find(parentId);
+        if(!parent) return {ok:false,message:"Select a valid parent node."};
+        if(side!=="left" && side!=="right") return {ok:false,message:"Choose a left or right branch."};
+        if(parent[side]) return {ok:false,message:"That branch is occupied. Choose another parent or branch."};
+        const duplicate=this.findLabel(label);
+        if(duplicate) return {ok:false,message:"A tree node with that label already exists."};
+        parent[side]=new PhaseTreeNode(id,label,type);
+        return {ok:true};
+    }
+
+    findLabel(label,node=this.root){
+        if(!node) return null;
+        if(node.label.toLowerCase()===label.toLowerCase()) return node;
+        return this.findLabel(label,node.left) || this.findLabel(label,node.right);
+    }
+
+    traverse(order,node=this.root,result=[]){
+        if(!node) return result;
+        if(order==="preorder") result.push(node);
+        this.traverse(order,node.left,result);
+        if(order==="inorder") result.push(node);
+        this.traverse(order,node.right,result);
+        if(order==="postorder") result.push(node);
+        return result;
+    }
+}
+
+function phaseTreeToObject(node){
+    if(!node) return null;
+    return {id:node.id,label:node.label,type:node.type,left:phaseTreeToObject(node.left),right:phaseTreeToObject(node.right)};
+}
+
+function phaseTreeFromObject(data){
+    if(!data || typeof data.label!=="string" || typeof data.id!=="string") return null;
+    const node=new PhaseTreeNode(data.id,data.label,String(data.type||"Digital artifact"));
+    node.left=phaseTreeFromObject(data.left);
+    node.right=phaseTreeFromObject(data.right);
+    return node;
+}
+
+function makeDefaultPhaseTree(){
+    const tree=new CaseCategoryBinaryTree(new PhaseTreeNode("PT-ROOT","Investigation Cases","Case organization"));
+    tree.insert("PT-ROOT","left","DF-0012 | Cyber Fraud","Investigation case","PT-CASE-12");
+    tree.insert("PT-ROOT","right","DF-0011 | Cyber Bullying","Investigation case","PT-CASE-11");
+    tree.insert("PT-CASE-12","left","Mobile Device Evidence","Evidence category","PT-MOBILE");
+    tree.insert("PT-CASE-12","right","Payment Transaction Logs","Evidence category","PT-LOGS");
+    tree.insert("PT-CASE-11","left","Laptop Image","Evidence category","PT-LAPTOP");
+    tree.insert("PT-CASE-11","right","Browser Artifacts","Evidence category","PT-BROWSER");
+    return tree;
+}
+
+let phaseCaseTree=makeDefaultPhaseTree();
+
+class EvidenceSearchNode{
+    constructor(record){this.record=record;this.left=null;this.right=null;}
+}
+
+class EvidenceSearchTree{
+    constructor(){this.root=null;}
+
+    insert(record){
+        const key=record.id.toUpperCase();
+        if(!this.root){this.root=new EvidenceSearchNode(record);return true;}
+        let current=this.root;
+        while(current){
+            const currentKey=current.record.id.toUpperCase();
+            if(key===currentKey) return false;
+            const side=key<currentKey?"left":"right";
+            if(!current[side]){current[side]=new EvidenceSearchNode(record);return true;}
+            current=current[side];
+        }
+        return false;
+    }
+
+    search(id){
+        const path=[];
+        let current=this.root;
+        const key=id.toUpperCase();
+        while(current){
+            path.push(current.record.id);
+            const currentKey=current.record.id.toUpperCase();
+            if(key===currentKey) return {record:current.record,path};
+            current=key<currentKey?current.left:current.right;
+        }
+        return {record:null,path};
+    }
+
+    inorder(node=this.root,result=[]){
+        if(!node) return result;
+        this.inorder(node.left,result);
+        result.push(node.record);
+        this.inorder(node.right,result);
+        return result;
+    }
+}
+
+const defaultPhaseEvidence=[
+    {id:"EV-1042",caseId:"DF-0012",name:"encrypted_chat_export.zip",fileType:"ZIP archive",dateCollected:"2026-10-06",fileSizeBytes:2516582,investigator:"Riya Shah",priority:"High",status:"Awaiting analysis",storage:"Mobile handset"},
+    {id:"EV-1018",caseId:"DF-0012",name:"bank_transfer_screenshots.pdf",fileType:"PDF document",dateCollected:"2026-10-07",fileSizeBytes:1258291,investigator:"Riya Shah",priority:"Critical",status:"Hash verified",storage:"Evidence drive A"},
+    {id:"EV-1086",caseId:"DF-0011",name:"browser_history_image.E01",fileType:"Forensic image",dateCollected:"2026-10-05",fileSizeBytes:536870912,investigator:"Daniel Cho",priority:"Medium",status:"Under analysis",storage:"Laptop image"},
+    {id:"EV-1031",caseId:"DF-0010",name:"server_access_log.csv",fileType:"CSV log",dateCollected:"2026-10-03",fileSizeBytes:786432,investigator:"Amara Okafor",priority:"High",status:"Hash verified",storage:"Secure server volume"}
+];
+
+function normalizePhaseEvidenceRecord(record){
+    const fileName=String(record.fileName||record.name||"Evidence item");
+    const extension=fileName.includes(".")?fileName.split(".").pop().toUpperCase():"";
+    const rawSize=record.fileSizeBytes===null || record.fileSizeBytes===undefined || record.fileSizeBytes===""?NaN:Number(record.fileSizeBytes);
+    const fileSizeBytes=Number.isFinite(rawSize)&&rawSize>=0?rawSize:null;
+    return {
+        ...record,
+        id:String(record.id||"").trim().toUpperCase(),
+        caseId:String(record.caseId||"").trim().toUpperCase(),
+        name:String(record.name||fileName),
+        fileName,
+        fileType:String(record.fileType||(extension?extension+" file":"Digital artifact")),
+        dateCollected:String(record.dateCollected||new Date().toISOString().slice(0,10)),
+        fileSizeBytes,
+        investigator:String(record.investigator||localStorage.getItem("dfmsAdminName")||"JOSHLIN"),
+        priority:String(record.priority||"Medium"),
+        status:String(record.status||"Awaiting analysis"),
+        storage:String(record.storage||"Evidence storage")
+    };
+}
+
+let phaseEvidenceRecords=defaultPhaseEvidence.map(record=>({...record}));
+let phaseEvidenceTree=new EvidenceSearchTree();
+
+function rebuildPhaseEvidenceTree(){
+    phaseEvidenceTree=new EvidenceSearchTree();
+    phaseEvidenceRecords.forEach(record=>phaseEvidenceTree.insert(record));
+}
+
+class ForensicArtifactGraph{
+    constructor(){this.nodes=new Map();}
+
+    addNode(id,label,type){
+        const key=id.toUpperCase();
+        if(this.nodes.has(key)) return false;
+        this.nodes.set(key,{id:key,label,type,neighbors:new Set()});
+        return true;
+    }
+
+    connect(firstId,secondId){
+        const first=this.nodes.get(firstId.toUpperCase());
+        const second=this.nodes.get(secondId.toUpperCase());
+        if(!first || !second || first===second) return false;
+        if(first.neighbors.has(second.id)) return false;
+        first.neighbors.add(second.id);
+        second.neighbors.add(first.id);
+        return true;
+    }
+
+    traverse(startId,method){
+        const start=this.nodes.get(startId.toUpperCase());
+        if(!start) return [];
+        const visited=new Set();
+        const result=[];
+        if(method==="bfs"){
+            const queue=[start.id];
+            let queueHead=0;
+            visited.add(start.id);
+            while(queueHead<queue.length){
+                const id=queue[queueHead++];
+                result.push(this.nodes.get(id));
+                this.nodes.get(id).neighbors.forEach(neighborId=>{
+                    if(!visited.has(neighborId)){visited.add(neighborId);queue.push(neighborId);}
+                });
+            }
+        }else{
+            const stack=[start.id];
+            while(stack.length){
+                const id=stack.pop();
+                if(visited.has(id)) continue;
+                visited.add(id);
+                result.push(this.nodes.get(id));
+                Array.from(this.nodes.get(id).neighbors).reverse().forEach(neighborId=>{
+                    if(!visited.has(neighborId)) stack.push(neighborId);
+                });
+            }
+        }
+        return result;
+    }
+}
+
+let phaseArtifactGraph=new ForensicArtifactGraph();
+
+function savePhase2Data(){
+    localStorage.setItem("dfmsPhase2Tree",JSON.stringify(phaseTreeToObject(phaseCaseTree.root)));
+    localStorage.setItem("dfmsPhase2Evidence",JSON.stringify(phaseEvidenceRecords));
+    const graphData=Array.from(phaseArtifactGraph.nodes.values()).map(node=>({id:node.id,label:node.label,type:node.type,neighbors:Array.from(node.neighbors)}));
+    localStorage.setItem("dfmsPhase2Graph",JSON.stringify(graphData));
+    syncBackendData();
+}
+
+function renderPhaseTree(){
+    const canvas=document.getElementById("phaseTreeCanvas");
+    const parentSelect=document.getElementById("phaseTreeParent");
+    if(!canvas || !parentSelect) return;
+    canvas.textContent="";
+    const list=document.createElement("ul");
+    list.className="phase-tree";
+    function appendNode(node,parentList){
+        const item=document.createElement("li");
+        const label=document.createElement("span");
+        label.className="tree-node";
+        label.appendChild(document.createTextNode(node.label));
+        const type=document.createElement("small");
+        type.textContent=node.type;
+        label.appendChild(type);
+        item.appendChild(label);
+        if(node.left || node.right){
+            const children=document.createElement("ul");
+            if(node.left) appendNode(node.left,children);
+            if(node.right) appendNode(node.right,children);
+            item.appendChild(children);
+        }
+        parentList.appendChild(item);
+    }
+    if(phaseCaseTree.root) appendNode(phaseCaseTree.root,list);
+    canvas.appendChild(list);
+    const prior=parentSelect.value;
+    const nodes=phaseCaseTree.traverse("preorder");
+    parentSelect.replaceChildren();
+    nodes.forEach(node=>{
+        const option=document.createElement("option");
+        option.value=node.id;
+        option.textContent=node.label;
+        parentSelect.appendChild(option);
+    });
+    if(nodes.some(node=>node.id===prior)) parentSelect.value=prior;
+}
+
+function addPhaseTreeNode(){
+    const labelInput=document.getElementById("phaseTreeLabel");
+    const label=labelInput.value.trim();
+    if(!label){setPhaseMessage("phaseTreeResult","Enter a label for the new node.",true);return;}
+    const result=phaseCaseTree.insert(document.getElementById("phaseTreeParent").value,document.getElementById("phaseTreeSide").value,label,document.getElementById("phaseTreeType").value,"PT-"+Date.now());
+    if(!result.ok){setPhaseMessage("phaseTreeResult",result.message,true);return;}
+    labelInput.value="";
+    savePhase2Data();
+    renderPhaseTree();
+    setPhaseMessage("phaseTreeResult","Added node: "+label+". Run a traversal to see the visit order.");
+}
+
+function runPhaseTreeTraversal(order){
+    const nodes=phaseCaseTree.traverse(order);
+    const output=nodes.length?nodes.map(node=>node.label).join(" → "):"No nodes to visit.";
+    const title=order.charAt(0).toUpperCase()+order.slice(1);
+    const result=document.querySelector("#phaseTree"+title+"Result span");
+    if(result) result.textContent=output;
+    const dashboardOutput=title+": "+output;
+    setPhaseMessage("phaseTreeResult",dashboardOutput);
+    const dashboard=document.getElementById("phase2DashboardOutput");
+    if(dashboard) dashboard.textContent=dashboardOutput;
+    localStorage.setItem("dfmsPhase2LastTraversal",dashboardOutput);
+}
+
+function runAllPhaseTreeTraversals(){
+    ["preorder","inorder","postorder"].forEach(runPhaseTreeTraversal);
+    setPhaseMessage("phaseTreeResult","All three tree traversal orders have been displayed above.");
+}
+
+function renderPhaseEvidence(){
+    const list=document.getElementById("phaseEvidenceRecords");
+    if(!list) return;
+    list.replaceChildren();
+    const sorted=phaseEvidenceTree.inorder();
+    if(!sorted.length){list.textContent="No evidence records yet.";return;}
+    sorted.forEach(record=>{
+        const row=document.createElement("div");
+        row.className="record-row";
+        const heading=document.createElement("strong");
+        heading.textContent=record.id+" | "+record.name;
+        row.appendChild(heading);
+        row.appendChild(document.createElement("br"));
+        row.appendChild(document.createTextNode(record.caseId+" · "+record.storage));
+        list.appendChild(row);
+    });
+}
+
+function addPhaseEvidence(){
+    const idInput=document.getElementById("phaseEvidenceId");
+    const id=idInput.value.trim().toUpperCase();
+    const caseId=document.getElementById("phaseEvidenceCase").value.trim().toUpperCase();
+    const name=document.getElementById("phaseEvidenceName").value.trim();
+    const storage=document.getElementById("phaseEvidenceStorage").value.trim();
+    if(!/^[A-Z0-9-]{2,24}$/.test(id)){setPhaseMessage("phaseEvidenceResult","Use a valid evidence ID (letters, numbers, and hyphens).",true);return;}
+    if(!caseId || !name || !storage){setPhaseMessage("phaseEvidenceResult","Case ID, evidence description, and device/storage are required.",true);return;}
+    const record=normalizePhaseEvidenceRecord({id,caseId,name,fileName:name,storage});
+    if(!phaseEvidenceTree.insert(record)){setPhaseMessage("phaseEvidenceResult","Duplicate evidence ID: "+id+". IDs must be unique.",true);return;}
+    phaseEvidenceRecords.push(record);
+    idInput.value="";
+    document.getElementById("phaseEvidenceName").value="";
+    document.getElementById("phaseEvidenceStorage").value="";
+    savePhase2Data();
+    renderPhaseEvidence();
+    renderPhase3Table(phaseEvidenceRecords);
+    setPhaseMessage("phaseEvidenceResult","Inserted "+id+" into the evidence BST.");
+}
+
+function searchPhaseEvidence(){
+    const id=document.getElementById("phaseEvidenceSearch").value.trim();
+    if(!id){setPhaseMessage("phaseEvidenceResult","Enter an evidence ID to search.",true);return;}
+    const result=phaseEvidenceTree.search(id);
+    const path=result.path.length?result.path.join(" → "):"(empty tree)";
+    setPhaseMessage("phaseEvidenceResult",result.record?"Found "+result.record.id+" | "+result.record.name+". Comparisons: "+result.path.length+". Search path: "+path:"No record found for "+id+". Comparisons: "+result.path.length+". Search path: "+path);
+}
+
+function renderPhaseGraph(){
+    const list=document.getElementById("phaseGraphList");
+    if(!list) return;
+    list.replaceChildren();
+    const ids=Array.from(phaseArtifactGraph.nodes.keys());
+    ids.forEach(id=>{
+        const node=phaseArtifactGraph.nodes.get(id);
+        const row=document.createElement("div");
+        row.className="adjacency-row";
+        const heading=document.createElement("strong");
+        heading.textContent=node.id+" | "+node.label;
+        row.appendChild(heading);
+        row.appendChild(document.createElement("br"));
+        row.appendChild(document.createTextNode(node.type+" → "+(node.neighbors.size?Array.from(node.neighbors).join(", "):"No connections")));
+        list.appendChild(row);
+    });
+    ["phaseGraphFrom","phaseGraphTo","phaseGraphStart"].forEach(selectId=>{
+        const select=document.getElementById(selectId);
+        const previous=select.value;
+        select.replaceChildren();
+        ids.forEach(id=>{
+            const node=phaseArtifactGraph.nodes.get(id);
+            const option=document.createElement("option");
+            option.value=id;
+            option.textContent=id+" | "+node.label;
+            select.appendChild(option);
+        });
+        if(ids.includes(previous)) select.value=previous;
+    });
+}
+
+function addPhaseGraphNode(){
+    const idInput=document.getElementById("phaseGraphNodeId");
+    const labelInput=document.getElementById("phaseGraphNodeLabel");
+    const id=idInput.value.trim().toUpperCase();
+    const label=labelInput.value.trim();
+    if(!/^[A-Z0-9-]{2,30}$/.test(id) || !label){setPhaseMessage("phaseGraphResult","Enter a valid node ID and description.",true);return;}
+    if(!phaseArtifactGraph.addNode(id,label,document.getElementById("phaseGraphNodeType").value)){setPhaseMessage("phaseGraphResult","That graph node ID already exists.",true);return;}
+    idInput.value="";
+    labelInput.value="";
+    savePhase2Data();
+    renderPhaseGraph();
+    setPhaseMessage("phaseGraphResult","Added graph node "+id+". Connect it to another node to include it in an exploration.");
+}
+
+function connectPhaseGraphNodes(){
+    const from=document.getElementById("phaseGraphFrom").value;
+    const to=document.getElementById("phaseGraphTo").value;
+    if(!from || !to){setPhaseMessage("phaseGraphResult","Add at least two graph nodes before connecting them.",true);return;}
+    if(from===to){setPhaseMessage("phaseGraphResult","A node cannot connect to itself.",true);return;}
+    if(!phaseArtifactGraph.connect(from,to)){setPhaseMessage("phaseGraphResult","Those nodes are already connected.",true);return;}
+    savePhase2Data();
+    renderPhaseGraph();
+    setPhaseMessage("phaseGraphResult","Connected "+from+" ↔ "+to+". The graph is undirected.");
+}
+
+function traversePhaseGraph(method){
+    const start=document.getElementById("phaseGraphStart").value;
+    if(!start){setPhaseMessage("phaseGraphResult","Add a graph node before starting a traversal.",true);return;}
+    const visited=phaseArtifactGraph.traverse(start,method);
+    const result=method.toUpperCase()+" from "+start+": "+(visited.length?visited.map(node=>node.id).join(" → "):"No connected nodes.");
+    setPhaseMessage("phaseGraphResult",result+" | Nodes visited: "+visited.length);
+}
+
+function setPhaseMessage(elementId,message,isError=false){
+    const element=document.getElementById(elementId);
+    if(!element) return;
+    element.textContent=message;
+    element.classList.toggle("phase-error",isError);
+}
+
+async function syncBackendData(){
+    const status=document.getElementById("databaseConnectionStatus");
+    try{
+        if(status) status.textContent="Connecting to local SQLite backend...";
+        const response=await fetch(DATABASE_API_BASE+"/sync",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({cases,evidence:phaseEvidenceRecords,profile:userProfile})
+        });
+        const result=await response.json();
+        if(!response.ok) throw new Error(result.error||"Backend rejected the sync request.");
+        if(status) status.textContent="Connected to "+(result.database||"SQLite")+". Synchronized "+cases.length+" cases and "+phaseEvidenceRecords.length+" evidence records.";
+        return result;
+    }catch(error){
+        if(status) status.textContent="Backend not connected. Start it with `python app.py`, then select Sync & Refresh. Local browser data is still available.";
+        return null;
+    }
+}
+
+async function hydrateBackendData(){
+    const hasLocalCases=localStorage.getItem("dfmsCases")!==null;
+    const hasLocalEvidence=localStorage.getItem("dfmsPhase2Evidence")!==null;
+    const hasLocalProfile=localStorage.getItem("dfmsUserProfile")!==null || localStorage.getItem("dfmsAdminName")!==null;
+    if(hasLocalCases && hasLocalEvidence && hasLocalProfile) return;
+    try{
+        const response=await fetch(DATABASE_API_BASE+"/data");
+        if(!response.ok) return;
+        const data=await response.json();
+        if(!hasLocalCases && Array.isArray(data.cases) && data.cases.length){
+            cases=data.cases.map(item=>({
+                id:item.case_id,
+                type:item.crime_type,
+                device:item.device,
+                priority:item.priority,
+                status:item.status,
+                date:item.incident_date,
+                policeStation:item.police_station,
+                stationOfficer:item.station_officer,
+                complainant:item.complainant,
+                phone:item.phone,
+                incidentTime:item.incident_time,
+                description:item.description,
+                assignedAt:item.assigned_at,
+                closedAt:item.closed_at
+            }));
+            localStorage.setItem("dfmsCases",JSON.stringify(cases));
+            caseLinkedList=new LinkedList();
+            cases.forEach(item=>caseLinkedList.add(item));
+            caseTree=new BinarySearchTree();
+            cases.forEach(item=>caseTree.insert(parseInt(String(item.id).replace("DF-",""),10)));
+        }
+        if(!hasLocalEvidence && Array.isArray(data.evidence) && data.evidence.length){
+            phaseEvidenceRecords=data.evidence.map(normalizePhaseEvidenceRecord);
+            localStorage.setItem("dfmsPhase2Evidence",JSON.stringify(phaseEvidenceRecords));
+            rebuildPhaseEvidenceTree();
+        }
+        if(!hasLocalProfile && data.profile){
+            userProfile={...userProfile,...data.profile};
+            localStorage.setItem("dfmsUserProfile",JSON.stringify(userProfile));
+            localStorage.setItem("dfmsAdminName",userProfile.name);
+        }
+    }catch(error){
+        // Backend startup is optional; the browser's existing local data remains usable offline.
+    }
+}
+
+function renderDatabaseTableSummaries(tables){
+    const container=document.getElementById("databaseTableSummaries");
+    const select=document.getElementById("databaseTableSelect");
+    if(!container || !select) return;
+    container.replaceChildren();
+    const previous=select.value;
+    select.replaceChildren();
+    tables.forEach(table=>{
+        const card=document.createElement("div");
+        card.className="database-table-card";
+        const name=document.createElement("strong");
+        name.textContent=table.name;
+        const details=document.createElement("span");
+        details.textContent=table.rowCount+" rows · "+table.columns.length+" columns";
+        card.append(name,details);
+        container.appendChild(card);
+        const option=document.createElement("option");
+        option.value=table.name;
+        option.textContent=table.name+" ("+table.rowCount+")";
+        select.appendChild(option);
+    });
+    if(tables.some(table=>table.name===previous)) select.value=previous;
+    if(!tables.length){
+        const option=document.createElement("option");
+        option.value="";
+        option.textContent="No tables found";
+        select.appendChild(option);
+    }
+}
+
+async function loadDatabaseTables(){
+    const message=document.getElementById("databaseTableMessage");
+    try{
+        const response=await fetch(DATABASE_API_BASE+"/tables");
+        const result=await response.json();
+        if(!response.ok) throw new Error(result.error||"Could not load table list.");
+        renderDatabaseTableSummaries(result.tables||[]);
+        if(message) message.textContent=(result.tables||[]).length+" database tables available. Select a table to inspect its records.";
+        if((result.tables||[]).length) await loadSelectedDatabaseTable();
+    }catch(error){
+        if(message) message.textContent="Could not load database tables: "+error.message;
+    }
+}
+
+async function loadSelectedDatabaseTable(){
+    const select=document.getElementById("databaseTableSelect");
+    const output=document.getElementById("databaseTableOutput");
+    const message=document.getElementById("databaseTableMessage");
+    if(!select || !select.value){if(message) message.textContent="No database table is selected.";return;}
+    try{
+        const response=await fetch(DATABASE_API_BASE+"/table?name="+encodeURIComponent(select.value));
+        const result=await response.json();
+        if(!response.ok) throw new Error(result.error||"Could not load table records.");
+        output.replaceChildren();
+        const columns=result.columns.filter(column=>column!=="record_json");
+        const table=document.createElement("table");
+        const head=document.createElement("thead");
+        const heading=document.createElement("tr");
+        columns.forEach(column=>{const cell=document.createElement("th");cell.textContent=column;heading.appendChild(cell);});
+        head.appendChild(heading);
+        table.appendChild(head);
+        const body=document.createElement("tbody");
+        result.rows.forEach(record=>{
+            const row=document.createElement("tr");
+            columns.forEach(column=>{const cell=document.createElement("td");cell.textContent=record[column]===null?"NULL":String(record[column]);row.appendChild(cell);});
+            body.appendChild(row);
+        });
+        if(!result.rows.length){
+            const row=document.createElement("tr");
+            const cell=document.createElement("td");
+            cell.colSpan=Math.max(columns.length,1);
+            cell.textContent="This table currently has no records.";
+            row.appendChild(cell);
+            body.appendChild(row);
+        }
+        table.appendChild(body);
+        output.appendChild(table);
+        if(message) message.textContent="Table: "+result.name+" · "+result.rows.length+(result.truncated?"+":"")+" rows displayed.";
+    }catch(error){
+        if(message) message.textContent="Could not load table records: "+error.message;
+    }
+}
+
+async function refreshDatabaseView(){
+    const result=await syncBackendData();
+    if(result) await loadDatabaseTables();
+}
+
+function renderUserProfile(){
+    const fields={userFullName:userProfile.name,userRole:userProfile.role,userEmail:userProfile.email,userPhone:userProfile.phone,userPoliceStation:userProfile.policeStation};
+    Object.entries(fields).forEach(([id,value])=>{
+        const field=document.getElementById(id);
+        if(field) field.value=value||"";
+    });
+    const name=document.getElementById("profileName");
+    const role=document.getElementById("profileRole");
+    if(name) name.textContent=userProfile.name||"JOSHLIN";
+    if(role) role.textContent=userProfile.role||"Forensic Investigator";
+    const summary=document.getElementById("userProfileSummary");
+    if(!summary) return;
+    summary.replaceChildren();
+    [["Full name",userProfile.name],["Role",userProfile.role],["Email",userProfile.email],["Contact",userProfile.phone],["Police station / unit",userProfile.policeStation]].forEach(([label,value])=>{
+        const item=document.createElement("div");
+        item.className="detail-item";
+        const caption=document.createElement("small");
+        caption.textContent=label;
+        const detail=document.createElement("span");
+        detail.textContent=value||"Not provided";
+        item.append(caption,detail);
+        summary.appendChild(item);
+    });
+}
+
+async function saveUserProfile(){
+    const name=document.getElementById("userFullName").value.trim();
+    const role=document.getElementById("userRole").value;
+    const email=document.getElementById("userEmail").value.trim();
+    const phone=document.getElementById("userPhone").value.trim();
+    const policeStation=document.getElementById("userPoliceStation").value.trim();
+    if(!name){setPhaseMessage("userProfileMessage","Enter a full name before saving.",true);return;}
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setPhaseMessage("userProfileMessage","Enter a valid email address or leave it blank.",true);return;}
+    if(phone && !/^[0-9+().\s-]{5,24}$/.test(phone)){setPhaseMessage("userProfileMessage","Enter a valid contact number or leave it blank.",true);return;}
+    userProfile={userId:userProfile.userId||"USER-001",name,role,email,phone,policeStation};
+    localStorage.setItem("dfmsUserProfile",JSON.stringify(userProfile));
+    localStorage.setItem("dfmsAdminName",name);
+    const settings=JSON.parse(localStorage.getItem("dfmsSettings")||"{}");
+    settings.adminName=name;
+    localStorage.setItem("dfmsSettings",JSON.stringify(settings));
+    const adminName=document.getElementById("adminName");
+    if(adminName) adminName.value=name;
+    renderUserProfile();
+    const synced=await syncBackendData();
+    setPhaseMessage("userProfileMessage",synced?"Profile saved to this browser and SQLite.":"Profile saved in this browser. Start the backend to sync it to SQLite.");
+}
+
+
+
+const phase3Metrics={};
+const phase3Complexities={
+    linear:"O(n)",
+    binary:"O(log n)",
+    insertion:"O(n²)",
+    merge:"O(n log n)"
+};
+
+function comparePhase3Records(first,second,field,order){
+    let comparison=0;
+    if(field==="fileSizeBytes"){
+        const firstSize=first.fileSizeBytes===null?-1:Number(first.fileSizeBytes);
+        const secondSize=second.fileSizeBytes===null?-1:Number(second.fileSizeBytes);
+        comparison=firstSize<secondSize?-1:firstSize>secondSize?1:0;
+    }else if(field==="priority"){
+        const ranks={Low:1,Medium:2,High:3,Critical:4};
+        const firstRank=ranks[first.priority]||0;
+        const secondRank=ranks[second.priority]||0;
+        comparison=firstRank<secondRank?-1:firstRank>secondRank?1:0;
+    }else{
+        const firstValue=String(first[field]||"").toUpperCase();
+        const secondValue=String(second[field]||"").toUpperCase();
+        comparison=firstValue<secondValue?-1:firstValue>secondValue?1:0;
+    }
+    return order==="descending"?-comparison:comparison;
+}
+
+function insertionSortEvidence(records,field,order){
+    const sorted=records.slice();
+    let comparisons=0;
+    for(let index=1;index<sorted.length;index++){
+        const current=sorted[index];
+        let cursor=index-1;
+        while(cursor>=0){
+            comparisons++;
+            if(comparePhase3Records(sorted[cursor],current,field,order)<=0) break;
+            sorted[cursor+1]=sorted[cursor];
+            cursor--;
+        }
+        sorted[cursor+1]=current;
+    }
+    return {records:sorted,comparisons};
+}
+
+function mergeSortEvidence(records,field,order){
+    let comparisons=0;
+    function sortRange(items){
+        if(items.length<2) return items;
+        const middle=Math.floor(items.length/2);
+        const left=sortRange(items.slice(0,middle));
+        const right=sortRange(items.slice(middle));
+        const merged=[];
+        let leftIndex=0;
+        let rightIndex=0;
+        while(leftIndex<left.length && rightIndex<right.length){
+            comparisons++;
+            if(comparePhase3Records(left[leftIndex],right[rightIndex],field,order)<=0){
+                merged.push(left[leftIndex++]);
+            }else{
+                merged.push(right[rightIndex++]);
+            }
+        }
+        while(leftIndex<left.length) merged.push(left[leftIndex++]);
+        while(rightIndex<right.length) merged.push(right[rightIndex++]);
+        return merged;
+    }
+    return {records:sortRange(records.slice()),get comparisons(){return comparisons;}};
+}
+
+function formatPhase3Time(milliseconds,recordCount){
+    return recordCount<500?"Not reliable (<500 records)":milliseconds.toFixed(3)+" ms";
+}
+
+function updatePhase3Metric(algorithm,comparisons,milliseconds,recordCount){
+    phase3Metrics[algorithm]={comparisons,milliseconds,recordCount};
+    renderPhase3Metrics();
+}
+
+function renderPhase3Metrics(){
+    const body=document.getElementById("phase3MetricsBody");
+    if(!body) return;
+    body.replaceChildren();
+    const rows=[
+        ["linear","Linear Search"],
+        ["binary","Binary Search"],
+        ["insertion","Insertion Sort"],
+        ["merge","Merge Sort"]
+    ];
+    rows.forEach(([key,label])=>{
+        const metric=phase3Metrics[key];
+        const row=document.createElement("tr");
+        [label,metric?String(metric.comparisons):"—",metric?formatPhase3Time(metric.milliseconds,metric.recordCount):"Not run",phase3Complexities[key]].forEach(value=>{
+            const cell=document.createElement("td");
+            cell.textContent=value;
+            row.appendChild(cell);
+        });
+        body.appendChild(row);
+    });
+}
+
+function formatPhase3Size(bytes){
+    if(bytes===null || !Number.isFinite(Number(bytes))) return "Not recorded";
+    const value=Number(bytes);
+    if(value>=1024*1024*1024) return (value/(1024*1024*1024)).toFixed(2)+" GB";
+    if(value>=1024*1024) return (value/(1024*1024)).toFixed(2)+" MB";
+    if(value>=1024) return (value/1024).toFixed(1)+" KB";
+    return value+" bytes";
+}
+
+function renderPhase3Table(records,emptyMessage="No evidence records are available."){
+    const body=document.getElementById("phase3EvidenceTable");
+    if(!body) return;
+    body.replaceChildren();
+    if(!records.length){
+        const row=document.createElement("tr");
+        const cell=document.createElement("td");
+        cell.colSpan=9;
+        cell.className="phase3-empty";
+        cell.textContent=emptyMessage;
+        row.appendChild(cell);
+        body.appendChild(row);
+        return;
+    }
+    records.forEach(record=>{
+        const row=document.createElement("tr");
+        [record.id,record.fileName,record.caseId,record.fileType,record.dateCollected,formatPhase3Size(record.fileSizeBytes),record.investigator,record.priority,record.status].forEach(value=>{
+            const cell=document.createElement("td");
+            cell.textContent=String(value??"");
+            row.appendChild(cell);
+        });
+        body.appendChild(row);
+    });
+}
+
+function updatePhase3SearchFields(){
+    const algorithm=document.getElementById("phase3SearchAlgorithm");
+    const field=document.getElementById("phase3SearchField");
+    if(!algorithm || !field) return;
+    const binary=algorithm.value==="binary";
+    Array.from(field.options).forEach(option=>{option.disabled=binary && option.value!=="id";});
+    if(binary) field.value="id";
+}
+
+function runPhase3Search(){
+    const algorithm=document.getElementById("phase3SearchAlgorithm").value;
+    const field=document.getElementById("phase3SearchField").value;
+    const query=document.getElementById("phase3SearchQuery").value.trim();
+    if(!query){setPhaseMessage("phase3SearchMessage","Enter a search value.",true);renderPhase3Table([],"Enter a search value to view matching records.");return;}
+    if(!phaseEvidenceRecords.length){setPhaseMessage("phase3SearchMessage","No evidence records are available to search.",true);renderPhase3Table([]);return;}
+
+    if(algorithm==="binary" && field!=="id"){
+        setPhaseMessage("phase3SearchMessage","Binary Search is only available for Evidence ID.",true);
+        return;
+    }
+
+    const normalizedQuery=query.toUpperCase();
+    let matches=[];
+    let comparisons=0;
+    let preparationComparisons=0;
+    let preparationTime=0;
+    let searchTime=0;
+
+    if(algorithm==="linear"){
+        const start=performance.now();
+        const normalizedNeedle=query.toLocaleLowerCase();
+        phaseEvidenceRecords.forEach(record=>{
+            comparisons++;
+            if(String(record[field]||"").toLocaleLowerCase().includes(normalizedNeedle)) matches.push(record);
+        });
+        searchTime=performance.now()-start;
+        updatePhase3Metric("linear",comparisons,searchTime,phaseEvidenceRecords.length);
+    }else{
+        // Binary Search requires ascending IDs; use Merge Sort rather than searching the unsorted source array.
+        const preparationStart=performance.now();
+        const sorted=mergeSortEvidence(phaseEvidenceRecords,"id","ascending");
+        preparationTime=performance.now()-preparationStart;
+        preparationComparisons=sorted.comparisons;
+        updatePhase3Metric("merge",preparationComparisons,preparationTime,phaseEvidenceRecords.length);
+        let low=0;
+        let high=sorted.records.length-1;
+        const searchStart=performance.now();
+        while(low<=high){
+            const middle=Math.floor((low+high)/2);
+            comparisons++;
+            const currentId=sorted.records[middle].id.toUpperCase();
+            if(currentId===normalizedQuery){matches.push(sorted.records[middle]);break;}
+            if(currentId<normalizedQuery) low=middle+1;
+            else high=middle-1;
+        }
+        searchTime=performance.now()-searchStart;
+        updatePhase3Metric("binary",comparisons,searchTime,phaseEvidenceRecords.length);
+    }
+
+    const timeText=formatPhase3Time(searchTime,phaseEvidenceRecords.length);
+    const preparationText=algorithm==="binary"?" Merge Sort preparation: "+preparationComparisons+" comparisons ("+formatPhase3Time(preparationTime,phaseEvidenceRecords.length)+").":"";
+    const message=matches.length
+        ?matches.length+" record"+(matches.length===1?"":"s")+" found. "+(algorithm==="binary"?"Binary":"Linear")+" Search comparisons: "+comparisons+". Search time: "+timeText+"."+preparationText
+        :"No matching evidence record found. "+(algorithm==="binary"?"Binary":"Linear")+" Search comparisons: "+comparisons+". Search time: "+timeText+"."+preparationText;
+    setPhaseMessage("phase3SearchMessage",message,matches.length===0);
+    renderPhase3Table(matches,matches.length?"":"No matching evidence record found.");
+}
+
+function updatePhase3SortFields(){
+    const algorithm=document.getElementById("phase3SortAlgorithm");
+    const field=document.getElementById("phase3SortField");
+    if(!algorithm || !field) return;
+    const allowed=algorithm.value==="insertion"?new Set(["dateCollected","priority","fileSizeBytes"]):new Set(["id","dateCollected","fileSizeBytes"]);
+    Array.from(field.options).forEach(option=>{option.disabled=!allowed.has(option.value);});
+    if(!allowed.has(field.value)) field.value=algorithm.value==="merge"?"id":"dateCollected";
+}
+
+function runPhase3Sort(){
+    if(!phaseEvidenceRecords.length){
+        setPhaseMessage("phase3SortMessage","No evidence records are available to sort.",true);
+        renderPhase3Table([]);
+        return;
+    }
+    const algorithm=document.getElementById("phase3SortAlgorithm").value;
+    const field=document.getElementById("phase3SortField").value;
+    const order=document.getElementById("phase3SortOrder").value;
+    const start=performance.now();
+    const result=algorithm==="insertion"
+        ?insertionSortEvidence(phaseEvidenceRecords,field,order)
+        :mergeSortEvidence(phaseEvidenceRecords,field,order);
+    const elapsed=performance.now()-start;
+    updatePhase3Metric(algorithm,result.comparisons,elapsed,phaseEvidenceRecords.length);
+    const label={id:"evidence ID",dateCollected:"date collected",priority:"priority",fileSizeBytes:"file size"}[field];
+    setPhaseMessage("phase3SortMessage",result.records.length+" records sorted by "+label+" in "+order+" order using "+(algorithm==="insertion"?"Insertion Sort":"Merge Sort")+". Comparisons: "+result.comparisons+". Time: "+formatPhase3Time(elapsed,phaseEvidenceRecords.length)+".");
+    renderPhase3Table(result.records);
+}
+
+function initializePhase3(){
+    updatePhase3SearchFields();
+    updatePhase3SortFields();
+    renderPhase3Table(phaseEvidenceRecords);
+    renderPhase3Metrics();
+}
+
+/* =====================================================
+   PHASE 4: FORENSIC ALGORITHMS
+===================================================== */
+
+const phase4Investigators=[
+    {id:"INV-RS",name:"Riya Shah",skills:["Mobile Forensics","Fraud Analysis","Financial Analysis","Digital Evidence"]},
+    {id:"INV-DC",name:"Daniel Cho",skills:["Disk Imaging","Browser Forensics","Digital Evidence"]},
+    {id:"INV-AO",name:"Amara Okafor",skills:["Network Forensics","Log Analysis","Digital Evidence"]}
+];
+
+function phase4CaseFor(record){
+    return cases.find(item=>String(item.id).toUpperCase()===String(record.caseId).toUpperCase())||null;
+}
+
+function phase4ProcessingMinutes(record){
+    const bytes=Number(record.fileSizeBytes);
+    if(!Number.isFinite(bytes) || bytes<0) return 1;
+    return Math.max(1,Math.ceil(bytes/(50*1024*1024)));
+}
+
+function phase4RequiredSkills(record){
+    const description=(String(record.fileName||record.name||"")+" "+String(record.caseId||"")).toLowerCase();
+    if(/chat|mobile|phone|sms/.test(description)) return ["Mobile Forensics","Fraud Analysis"];
+    if(/bank|transfer|payment|fraud/.test(description)) return ["Fraud Analysis","Financial Analysis"];
+    if(/browser|history|e01|disk|image/.test(description)) return ["Disk Imaging","Browser Forensics"];
+    if(/server|access|log|network/.test(description)) return ["Network Forensics","Log Analysis"];
+    return ["Digital Evidence"];
+}
+
+function phase4TaskFor(record){
+    const linkedCase=phase4CaseFor(record);
+    const caseStatus=linkedCase?String(linkedCase.status||"").toLowerCase():"unknown";
+    const urgency=caseStatus==="open"?35:caseStatus==="analysis"?25:caseStatus==="closed"?10:15;
+    const relevanceScores={Critical:40,High:30,Medium:20,Low:10};
+    const relevance=relevanceScores[record.priority]||15;
+    const risk=Number(record.fileSizeBytes)>100*1024*1024 || /\.e0[1-9]$|\.zip$/i.test(String(record.fileName||record.name||""))?30:15;
+    const score=urgency+relevance+risk;
+    return {
+        id:record.id,
+        name:record.fileName||record.name||"Evidence record",
+        caseId:record.caseId||"Unknown case",
+        urgency,
+        relevance,
+        risk,
+        score,
+        processingMinutes:phase4ProcessingMinutes(record),
+        value:score,
+        requiredSkills:phase4RequiredSkills(record)
+    };
+}
+
+function phase4Tasks(){
+    return phaseEvidenceRecords.map(phase4TaskFor);
+}
+
+function renderPhase4TaskList(){
+    const list=document.getElementById("phase4TaskList");
+    if(!list) return;
+    list.replaceChildren();
+    const tasks=phase4Tasks();
+    if(!tasks.length){
+        list.textContent="No evidence tasks are available. Add evidence in Case & Evidence Relationships to populate this demonstration.";
+        return;
+    }
+    tasks.forEach(task=>{
+        const row=document.createElement("div");
+        row.className="phase4-task";
+        const heading=document.createElement("strong");
+        heading.textContent=task.id+" | "+task.name;
+        row.appendChild(heading);
+        const detail=document.createElement("span");
+        detail.textContent=task.caseId+" · "+task.processingMinutes+" min · value "+task.value+" · skills: "+task.requiredSkills.join(", ");
+        row.appendChild(detail);
+        list.appendChild(row);
+    });
+}
+
+function addPhase4Result(containerId,title,detail){
+    const container=document.getElementById(containerId);
+    const row=document.createElement("div");
+    row.className="phase4-row";
+    const heading=document.createElement("strong");
+    heading.textContent=title;
+    row.appendChild(heading);
+    if(detail){
+        const text=document.createElement("div");
+        text.textContent=detail;
+        row.appendChild(text);
+    }
+    container.appendChild(row);
+}
+
+function phase4OrderGreedy(tasks,useBudget){
+    const ordered=[];
+    let comparisons=0;
+    tasks.forEach(task=>{
+        const metric=useBudget?task.score/task.processingMinutes:task.score;
+        let index=ordered.length;
+        while(index>0){
+            comparisons++;
+            const previous=ordered[index-1];
+            const previousMetric=useBudget?previous.score/previous.processingMinutes:previous.score;
+            if(previousMetric>metric || (previousMetric===metric && previous.score>=task.score)) break;
+            index--;
+        }
+        ordered.splice(index,0,task);
+    });
+    return {ordered,comparisons};
+}
+
+function runPhase4Greedy(){
+    const output=document.getElementById("phase4GreedyResults");
+    output.replaceChildren();
+    const budgetText=document.getElementById("phase4GreedyBudget").value.trim();
+    let budget=null;
+    if(budgetText){
+        budget=Number(budgetText);
+        if(!Number.isInteger(budget) || budget<1 || budget>1440){
+            setPhaseMessage("phase4GreedySummary","Enter a whole-minute budget from 1 to 1440, or leave it blank for no limit.",true);
+            return;
+        }
+    }
+    const tasks=phase4Tasks();
+    if(!tasks.length){
+        setPhaseMessage("phase4GreedySummary","No evidence tasks are available to prioritize.",true);
+        return;
+    }
+    const ranking=phase4OrderGreedy(tasks,budget!==null);
+    let minutesUsed=0;
+    let totalScore=0;
+    let selectedCount=0;
+    ranking.ordered.forEach(task=>{
+        const fits=budget===null || minutesUsed+task.processingMinutes<=budget;
+        const ratio=(task.score/task.processingMinutes).toFixed(2);
+        if(fits){
+            selectedCount++;
+            minutesUsed+=task.processingMinutes;
+            totalScore+=task.score;
+            addPhase4Result("phase4GreedyResults",selectedCount+". "+task.id+" | score "+task.score+" | "+task.processingMinutes+" min","Chosen first by "+(budget===null?"highest total score":"score/minute ratio "+ratio)+". Factors: urgency "+task.urgency+", relevance "+task.relevance+", risk "+task.risk+". Case "+task.caseId+".");
+        }else{
+            addPhase4Result("phase4GreedyResults","Skipped: "+task.id+" | score "+task.score+" | "+task.processingMinutes+" min","Ratio "+ratio+"; exceeds the remaining "+(budget-minutesUsed)+" minutes. Greedy strategy does not reconsider earlier choices.");
+        }
+    });
+    const strategy=budget===null?"descending score":"descending score per minute, accepting each item that fits";
+    setPhaseMessage("phase4GreedySummary","Planning demo only. Selected "+selectedCount+" of "+tasks.length+" tasks; time used "+minutesUsed+(budget===null?" minutes (no limit)":" / "+budget+" minutes")+"; total priority score "+totalScore+". Strategy: "+strategy+". Ranking comparisons: "+ranking.comparisons+".");
+}
+
+function renderPhase4DpTable(matrix,tasks,budget){
+    const container=document.getElementById("phase4DpTable");
+    container.replaceChildren();
+    const table=document.createElement("table");
+    table.className="phase4-dp";
+    const head=document.createElement("thead");
+    const headingRow=document.createElement("tr");
+    ["Task prefix \\ Time",...Array.from({length:budget+1},(_,time)=>String(time))].forEach(value=>{
+        const cell=document.createElement("th");
+        cell.textContent=value;
+        headingRow.appendChild(cell);
+    });
+    head.appendChild(headingRow);
+    table.appendChild(head);
+    const body=document.createElement("tbody");
+    matrix.forEach((rowValues,rowIndex)=>{
+        const row=document.createElement("tr");
+        const label=document.createElement("th");
+        label.textContent=rowIndex===0?"No tasks":tasks[rowIndex-1].id;
+        row.appendChild(label);
+        rowValues.forEach(value=>{
+            const cell=document.createElement("td");
+            cell.textContent=String(value);
+            row.appendChild(cell);
+        });
+        body.appendChild(row);
+    });
+    table.appendChild(body);
+    container.appendChild(table);
+}
+
+function runPhase4Knapsack(){
+    const budget=Number(document.getElementById("phase4KnapsackBudget").value);
+    const selection=document.getElementById("phase4KnapsackSelection");
+    selection.replaceChildren();
+    document.getElementById("phase4DpTable").replaceChildren();
+    if(!Number.isInteger(budget) || budget<1 || budget>240){
+        setPhaseMessage("phase4KnapsackSummary","Enter a whole-minute budget from 1 to 240.",true);
+        return;
+    }
+    const tasks=phase4Tasks();
+    if(!tasks.length){
+        setPhaseMessage("phase4KnapsackSummary","No evidence tasks are available for budget optimization.",true);
+        return;
+    }
+    const dp=Array.from({length:tasks.length+1},()=>Array(budget+1).fill(0));
+    let statesEvaluated=0;
+    for(let index=1;index<=tasks.length;index++){
+        const task=tasks[index-1];
+        for(let time=0;time<=budget;time++){
+            statesEvaluated++;
+            dp[index][time]=dp[index-1][time];
+            if(task.processingMinutes<=time){
+                dp[index][time]=Math.max(dp[index][time],task.value+dp[index-1][time-task.processingMinutes]);
+            }
+        }
+    }
+    let remaining=budget;
+    const chosen=[];
+    for(let index=tasks.length;index>0;index--){
+        if(dp[index][remaining]!==dp[index-1][remaining]){
+            const task=tasks[index-1];
+            chosen.push(task);
+            remaining-=task.processingMinutes;
+        }
+    }
+    chosen.reverse();
+    let timeUsed=0;
+    chosen.forEach(task=>{
+        timeUsed+=task.processingMinutes;
+        addPhase4Result("phase4KnapsackSelection",task.id+" | "+task.name,task.processingMinutes+" min · value "+task.value+" · case "+task.caseId);
+    });
+    const totalValue=dp[tasks.length][budget];
+    setPhaseMessage("phase4KnapsackSummary","Planning demo only. Selected "+chosen.length+" of "+tasks.length+" tasks; total time "+timeUsed+" / "+budget+" minutes; total investigation value "+totalValue+". DP states evaluated: "+statesEvaluated+".");
+    if(!chosen.length) addPhase4Result("phase4KnapsackSelection","No tasks selected","No task fits the supplied budget.");
+    renderPhase4DpTable(dp,tasks,budget);
+}
+
+function renderPhase4Investigators(){
+    const container=document.getElementById("phase4Investigators");
+    if(!container) return;
+    const previous=new Map(Array.from(container.querySelectorAll("input[type=checkbox]")).map(input=>[input.value,input.checked]));
+    container.replaceChildren();
+    phase4Investigators.forEach(investigator=>{
+        const label=document.createElement("label");
+        label.className="phase4-check";
+        const checkbox=document.createElement("input");
+        checkbox.type="checkbox";
+        checkbox.value=investigator.id;
+        checkbox.checked=previous.has(investigator.id)?previous.get(investigator.id):true;
+        const text=document.createElement("span");
+        text.textContent=investigator.name+" · "+investigator.skills.join(", ");
+        label.append(checkbox,text);
+        container.appendChild(label);
+    });
+}
+
+function runPhase4Assignment(){
+    const output=document.getElementById("phase4AssignmentResults");
+    output.replaceChildren();
+    const taskLimit=Number(document.getElementById("phase4TaskLimit").value);
+    if(!Number.isInteger(taskLimit) || taskLimit<1 || taskLimit>20){
+        setPhaseMessage("phase4AssignmentSummary","Task limit must be a whole number from 1 to 20.",true);
+        return;
+    }
+    const tasks=phase4Tasks();
+    if(!tasks.length){
+        setPhaseMessage("phase4AssignmentSummary","No evidence tasks are available to assign.",true);
+        return;
+    }
+    const selectedIds=new Set(Array.from(document.querySelectorAll("#phase4Investigators input:checked")).map(input=>input.value));
+    const investigators=phase4Investigators.map(person=>({...person,available:selectedIds.has(person.id),assigned:[]}));
+    const assigned=[];
+    const rejected=[];
+    let explored=0;
+    function assignTask(taskIndex){
+        if(taskIndex===tasks.length) return true;
+        const task=tasks[taskIndex];
+        for(const investigator of investigators){
+            explored++;
+            if(!investigator.available){rejected.push(task.id+" -> "+investigator.name+": unavailable.");continue;}
+            const missing=task.requiredSkills.filter(skill=>!investigator.skills.includes(skill));
+            if(missing.length){rejected.push(task.id+" -> "+investigator.name+": missing "+missing.join(", ")+".");continue;}
+            if(investigator.assigned.length>=taskLimit){rejected.push(task.id+" -> "+investigator.name+": at task limit ("+taskLimit+").");continue;}
+            investigator.assigned.push(task);
+            assigned.push({task,investigator});
+            if(assignTask(taskIndex+1)) return true;
+            assigned.pop();
+            investigator.assigned.pop();
+            rejected.push(task.id+" -> "+investigator.name+": backtracked because later tasks could not be assigned.");
+        }
+        return false;
+    }
+    const success=assignTask(0);
+    if(!success){
+        setPhaseMessage("phase4AssignmentSummary","No valid assignment exists for the selected availability and task limit. Explored "+explored+" investigator choices; see rejected branches below.",true);
+        rejected.slice(0,40).forEach(reason=>addPhase4Result("phase4AssignmentResults","Rejected",reason));
+        if(rejected.length>40) addPhase4Result("phase4AssignmentResults","Additional rejections",(rejected.length-40)+" more branches omitted from this display.");
+        return;
+    }
+    assigned.forEach(({task,investigator},index)=>addPhase4Result("phase4AssignmentResults",(index+1)+". "+task.id+" -> "+investigator.name,"Required: "+task.requiredSkills.join(", ")+" · case "+task.caseId+". All required skills matched; investigator is available and within the "+taskLimit+"-task limit."));
+    rejected.slice(0,12).forEach(reason=>addPhase4Result("phase4AssignmentResults","Rejected alternative",reason));
+    if(rejected.length>12) addPhase4Result("phase4AssignmentResults","Additional rejections",(rejected.length-12)+" more branches omitted from this display.");
+    setPhaseMessage("phase4AssignmentSummary","Planning demo only. Valid assignment found for all "+tasks.length+" tasks. Investigator choices explored: "+explored+". Backtracking rejects unavailable, unskilled, and over-capacity choices.");
+}
+
+function initializePhase4(){
+    renderPhase4TaskList();
+    renderPhase4Investigators();
+}
+
+function initializePhase2(){
+    try{
+        const savedTree=JSON.parse(localStorage.getItem("dfmsPhase2Tree")||"null");
+        const restoredTree=phaseTreeFromObject(savedTree);
+        if(restoredTree) phaseCaseTree=new CaseCategoryBinaryTree(restoredTree);
+    }catch(error){console.warn("Could not load Phase 2 tree data",error);}
+
+    try{
+        const savedEvidence=JSON.parse(localStorage.getItem("dfmsPhase2Evidence")||"null");
+        if(Array.isArray(savedEvidence)) phaseEvidenceRecords=savedEvidence.filter(record=>record && /^[A-Za-z0-9-]{2,24}$/.test(record.id||"") && (record.name||record.fileName) && record.caseId).map(normalizePhaseEvidenceRecord);
+        else phaseEvidenceRecords=defaultPhaseEvidence.map(normalizePhaseEvidenceRecord);
+    }catch(error){console.warn("Could not load Phase 2 evidence data",error);}
+    rebuildPhaseEvidenceTree();
+    phaseEvidenceRecords=phaseEvidenceTree.inorder();
+
+    try{
+        const savedGraph=JSON.parse(localStorage.getItem("dfmsPhase2Graph")||"null");
+        if(Array.isArray(savedGraph)){
+            const graph=new ForensicArtifactGraph();
+            savedGraph.forEach(node=>{if(node && /^[A-Za-z0-9-]{2,30}$/.test(node.id||"") && typeof node.label==="string") graph.addNode(node.id,node.label,String(node.type||"Digital artifact"));});
+            savedGraph.forEach(node=>{if(node && Array.isArray(node.neighbors)) node.neighbors.forEach(id=>graph.connect(node.id,id));});
+            if(graph.nodes.size) phaseArtifactGraph=graph;
+        }
+    }catch(error){console.warn("Could not load Phase 2 graph data",error);}
+
+    if(!phaseArtifactGraph.nodes.size){
+        [["DF-0012","Cyber Fraud case","Investigation case"],["EV-1042","Encrypted chat export","Evidence file"],["DEV-MOB-12","Seized Android handset","Storage device"],["ART-IP-198","IP address 198.51.100.24","Digital artifact"],["EV-1018","Bank transfer screenshots","Evidence file"]].forEach(node=>phaseArtifactGraph.addNode(...node));
+        [["DF-0012","EV-1042"],["EV-1042","DEV-MOB-12"],["EV-1042","ART-IP-198"],["DF-0012","EV-1018"],["EV-1018","DEV-MOB-12"]].forEach(edge=>phaseArtifactGraph.connect(...edge));
+    }
+    renderPhaseTree();
+    renderPhaseEvidence();
+    renderPhaseGraph();
+    const latest=localStorage.getItem("dfmsPhase2LastTraversal");
+    const dashboard=document.getElementById("phase2DashboardOutput");
+    if(latest && dashboard) dashboard.textContent=latest;
+}
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function showPage(pageId, clickedElement){
+
+    const targetPage=document.getElementById(pageId);
+    if(!targetPage) return;
+
+    document.querySelectorAll(".page").forEach(function(page){
+
+        page.classList.remove("active");
+
+    });
+
+
+    document.getElementById(pageId).classList.add("active");
+
+
+    document.querySelectorAll(".menu a").forEach(function(link){
+
+        link.classList.remove("active");
+
+    });
+
+
+    if(clickedElement){
+
+        clickedElement.classList.add("active");
+
+    }
+
+
+    let titles={
+
+        dashboard:"Dashboard",
+
+        newcase:"Register New Case",
+
+        cases:"Case Management",
+
+        evidence:"Digital Evidence",
+
+        analysis:"Evidence Analysis",
+
+        structures:"Case & Evidence Relationships",
+
+        searchSort:"Evidence Search & Organization",
+
+        problemSolving:"Investigation Task Planning",
+
+        databaseTables:"Stored Case Records",
+
+        userProfile:"User Profile",
+
+        reports:"Forensic Reports",
+
+        archive:"All Case Records",
+police: "Police Station Case Tracking",
+        settings:"System Settings"
+
+    };
+
+
+    document.getElementById("pageTitle").innerText=
+        titles[pageId] || "Digital Forensics Management System";
+
+
+
+    if(pageId==="cases"){
+
+        renderAllCases();
+
+    }
+
+
+    if(pageId==="analysis"){
+        renderQueue();
+        renderStack();
+    }
+
+    if(pageId==="reports"){
+        renderReportCases();
+        previewReport();
+    }
+
+    if(pageId==="archive"){
+        renderArchive();
+    }
+
+    if(pageId==="police"){
+        renderPoliceStations();
+    }
+
+    if(pageId==="structures"){
+        renderPhaseTree();
+        renderPhaseEvidence();
+        renderPhaseGraph();
+    }
+
+    if(pageId==="searchSort"){
+        renderPhase3Table(phaseEvidenceRecords);
+        renderPhase3Metrics();
+    }
+
+    if(pageId==="problemSolving"){
+        renderPhase4TaskList();
+        renderPhase4Investigators();
+    }
+
+    if(pageId==="databaseTables") refreshDatabaseView();
+
+    if(pageId==="userProfile") renderUserProfile();
+
+}
+
+
+/* Used by buttons */
+
+function showPageById(pageId){
+
+    const link=Array.from(document.querySelectorAll(".menu a")).find(function(item){
+        return item.getAttribute("onclick") === "showPage('"+pageId+"',this)";
+    });
+    showPage(pageId,link);
+}
+
+
+
+
+/* =====================================================
+   DASHBOARD TABLE
+===================================================== */
+
+function renderCases(){
+
+    let table=document.getElementById("caseTable");
+
+    table.innerHTML="";
+
+
+    cases.forEach(function(item){
+
+        let statusClass="";
+
+        if(item.status==="Open"){
+
+            statusClass="open";
+
+        }
+        else if(item.status==="Closed"){
+
+            statusClass="closed";
+
+        }
+        else{
+
+            statusClass="analysis";
+
+        }
+
+
+        table.innerHTML+=`
+
+        <tr>
+
+            <td class="case-id">
+                ${item.id}
+            </td>
+
+            <td>
+                ${item.type}
+            </td>
+
+            <td>
+                ${item.device}
+            </td>
+
+            <td>
+                <span class="status ${statusClass}">
+                    ${item.status}
+                </span>
+            </td>
+
+            <td>
+                ${formatDate(item.date)}
+            </td>
+
+            <td>
+
+                <button
+                    class="view-btn"
+                    onclick="viewCase('${item.id}')">
+
+                    View
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   ALL CASES
+===================================================== */
+
+function renderAllCases(){
+
+    let table=document.getElementById("allCaseTable");
+
+    table.innerHTML="";
+
+
+    cases.forEach(function(item){
+
+        let statusClass=
+            item.status==="Open"
+            ?"open"
+            :item.status==="Closed"
+            ?"closed"
+            :"analysis";
+
+
+        table.innerHTML+=`
+
+        <tr>
+
+            <td class="case-id">
+                ${item.id}
+            </td>
+
+            <td>
+                ${item.type}
+            </td>
+
+            <td>
+                ${item.device}
+            </td>
+
+            <td>
+                ${item.policeStation || "Not assigned"}
+            </td>
+
+            <td>
+
+                <span class="status ${statusClass}">
+                    ${item.status}
+                </span>
+
+            </td>
+
+            <td>
+                ${formatDate(item.date)}
+            </td>
+
+            <td>
+                <button class="view-btn" onclick="viewCase('${item.id}')">View</button>
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* =====================================================
+   SEARCHING
+===================================================== */
+
+function searchCases(){
+
+    let value=
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+
+    let rows=
+        document.querySelectorAll("#caseTable tr");
+
+
+    rows.forEach(function(row){
+
+        let text=
+            row.innerText.toLowerCase();
+
+
+        row.style.display=
+            text.includes(value)
+            ?""
+            :"none";
+
+    });
+
+}
+
+
+function searchAllCases(){
+
+    let value=
+        document.getElementById("caseSearch")
+        .value
+        .toLowerCase();
+
+
+    let rows=
+        document.querySelectorAll("#allCaseTable tr");
+
+
+    rows.forEach(function(row){
+
+        let text=
+            row.innerText.toLowerCase();
+
+
+        row.style.display=
+            text.includes(value)
+            ?""
+            :"none";
+
+    });
+
+}
+
+
+/* =====================================================
+   SORTING
+===================================================== */
+
+function sortCases(field){
+
+    cases.sort(function(a,b){
+
+        if(a[field]<b[field])
+            return -1;
+
+        if(a[field]>b[field])
+            return 1;
+
+        return 0;
+
+    });
+
+
+    renderCases();
+
+}
+
+
+/* =====================================================
+   REGISTER NEW CASE
+===================================================== */
+
+function registerCase(){
+    let id=document.getElementById("caseId").value.trim();
+    let crime=document.getElementById("crimeType").value;
+    let device=document.getElementById("device").value;
+    let priority=document.getElementById("priority").value;
+    let policeStation=document.getElementById("policeStation").value.trim();
+    let stationOfficer=document.getElementById("stationOfficer").value.trim();
+    let complainant=document.getElementById("complainant").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+    let incidentDate=document.getElementById("incidentDate").value;
+    let incidentTime=document.getElementById("incidentTime").value;
+    let description=document.getElementById("description").value.trim();
+    if(crime===""){alert("Please select Crime Type.");return;}
+    if(policeStation===""){alert("Please enter Police Station Name.");return;}
+    if(id===""){id="DF-"+String(cases.length+1).padStart(4,"0");}
+    if(cases.some(c=>c.id===id)){alert("Case ID already exists. Please use another ID.");return;}
+    const newCase={id:id,type:crime,device:device,priority:priority,status:"Open",date:incidentDate||new Date().toISOString().split("T")[0],complainant:complainant,phone:phone,incidentTime:incidentTime,description:description,policeStation:policeStation,stationOfficer:stationOfficer,assignedAt:new Date().toLocaleString()};
+    cases.push(newCase); caseLinkedList.add(newCase); pushStack("Case "+id+" assigned to "+policeStation); saveCases();
+    const total=document.getElementById("totalCases"); if(total) total.innerText=cases.length;
+    renderCases(); renderAllCases(); clearForm();
+    alert("Case "+id+" registered and assigned to "+policeStation+" successfully!");
+    showPageById("police");
+}
+
+function saveCases(){
+    localStorage.setItem("dfmsCases",JSON.stringify(cases));
+    syncBackendData();
+}
+
+function closeCase(caseId){
+    const c=cases.find(x=>x.id===caseId); if(!c)return;
+    if(c.status==="Closed"){alert("This case is already closed.");return;}
+    if(!confirm("Close case "+caseId+"? It will move to Archive."))return;
+    c.status="Closed"; c.closedAt=new Date().toLocaleString();
+    pushStack("Case "+caseId+" closed at "+(c.policeStation||"Police Station")); saveCases();
+    renderCases(); renderAllCases(); renderArchive(); renderPoliceStations();
+    viewCase(caseId);
+}
+
+function reopenCase(caseId){
+    const c=cases.find(x=>x.id===caseId); if(!c)return; c.status="Open"; delete c.closedAt;
+    pushStack("Case "+caseId+" reopened"); saveCases(); renderCases(); renderAllCases(); renderArchive(); renderPoliceStations(); viewCase(caseId);
+}
+
+function renderPoliceStations(){
+    const filter=document.getElementById("stationFilter"), statusFilter=document.getElementById("stationStatusFilter"), table=document.getElementById("policeCaseTable");
+    if(!filter||!statusFilter||!table)return;
+    const current=filter.value; const stations=[...new Set(cases.map(c=>c.policeStation).filter(Boolean))].sort();
+    filter.innerHTML='<option value="">All Police Stations</option>'+stations.map(x=>`<option value="${x}">${x}</option>`).join(""); if(stations.includes(current))filter.value=current;
+    const st=filter.value, ss=statusFilter.value; const list=cases.filter(c=>(!st||c.policeStation===st)&&(!ss||c.status===ss));
+    const active=cases.filter(c=>c.status!=="Closed"&&(!st||c.policeStation===st)).length, closed=cases.filter(c=>c.status==="Closed"&&(!st||c.policeStation===st)).length, total=cases.filter(c=>!st||c.policeStation===st).length;
+    document.getElementById("stationSummary").innerHTML=`<div class="station-stat">Total Cases<strong>${total}</strong></div><div class="station-stat">Active Cases<strong>${active}</strong></div><div class="station-stat">Closed Cases<strong>${closed}</strong></div>`;
+    table.innerHTML=list.length?list.map(c=>`<tr><td class="case-id">${c.id}</td><td>${c.policeStation||"Not assigned"}</td><td>${c.stationOfficer||"Not assigned"}</td><td>${c.type}</td><td><span class="status ${c.status==="Closed"?"closed":c.status==="Open"?"open":"analysis"}">${c.status}</span></td><td>${c.status==="Closed"?`<button class="reopen-case-btn" onclick="reopenCase('${c.id}')">Reopen</button>`:`<button class="close-case-btn" onclick="closeCase('${c.id}')">Close Case</button>`}</td></tr>`).join(""):'<tr><td colspan="6" style="text-align:center;padding:25px">No cases found.</td></tr>';
+}
+
+function clearForm(){["caseId","complainant","phone","policeStation","stationOfficer","incidentDate","incidentTime","description"].forEach(id=>{const e=document.getElementById(id);if(e)e.value="";});const crime=document.getElementById("crimeType");if(crime)crime.value="";const p=document.getElementById("priority");if(p)p.value="Medium";}
+function formatDate(value){if(!value)return "-";const d=new Date(value+(String(value).length===10?"T00:00:00":""));return isNaN(d.getTime())?value:d.toLocaleDateString("en-IN");}
+function closeCaseModal(event){if(event&&event.target.id!=="caseModal")return;const m=document.getElementById("caseModal");if(m)m.classList.remove("show");}
+function viewCase(caseId){
+    const c=cases.find(x=>x.id===caseId);if(!c)return;const box=document.getElementById("caseDetails");
+    box.innerHTML=`<div class="detail-grid"><div class="detail-item"><strong>Case ID</strong><span>${c.id}</span></div><div class="detail-item"><strong>Status</strong><span>${c.status}</span></div><div class="detail-item"><strong>Crime Type</strong><span>${c.type}</span></div><div class="detail-item"><strong>Police Station</strong><span>${c.policeStation||"Not assigned"}</span></div><div class="detail-item"><strong>Investigating Officer</strong><span>${c.stationOfficer||"Not assigned"}</span></div><div class="detail-item"><strong>Device</strong><span>${c.device||"-"}</span></div><div class="detail-item"><strong>Complainant</strong><span>${c.complainant||"-"}</span></div><div class="detail-item"><strong>Incident Date</strong><span>${formatDate(c.date)}</span></div><div class="detail-item"><strong>Priority</strong><span>${c.priority||"Medium"}</span></div></div><div style="margin-top:16px"><strong>Description</strong><p style="margin-top:6px;color:#667085">${c.description||"No description provided."}</p></div><div style="margin-top:20px">${c.status!=="Closed"?`<button class="close-case-btn" onclick="closeCase('${c.id}')">✓ Close Case</button>`:`<button class="reopen-case-btn" onclick="reopenCase('${c.id}')">↻ Reopen Case</button>`}</div>`;
+    document.getElementById("caseModal").classList.add("show");
+}
+
+function renderReportCases(){
+    const select=document.getElementById("reportCaseSelect");
+    if(!select) return;
+    const previous=select.value;
+    select.replaceChildren();
+    cases.forEach(c=>{
+        const option=document.createElement("option");
+        option.value=c.id;
+        option.textContent=c.id+" - "+c.type;
+        select.appendChild(option);
+    });
+    if(cases.some(c=>c.id===previous)) select.value=previous;
+    if(!cases.length){
+        const option=document.createElement("option");
+        option.value="";
+        option.textContent="No cases available";
+        select.appendChild(option);
+    }
+}
+
+function getSelectedReportCase(){
+    const id=document.getElementById("reportCaseSelect")?.value;
+    return cases.find(c=>c.id===id);
+}
+
+function buildReportDocument(){
+    const c=getSelectedReportCase();
+    if(!c) return null;
+    const reportType=document.getElementById("reportType")?.value||"complete";
+    const caseEvidence=phaseEvidenceRecords.filter(record=>record.caseId===String(c.id).toUpperCase());
+    const generated=new Date().toLocaleString();
+    const caseDetails=[
+        ["Case ID",c.id],
+        ["Crime Type",c.type],
+        ["Case Status",c.status],
+        ["Priority",c.priority||"Medium"],
+        ["Incident Date",formatDate(c.date)],
+        ["Device",c.device||"Not specified"],
+        ["Police Station",c.policeStation||"Not assigned"],
+        ["Investigating Officer",c.stationOfficer||"Not assigned"],
+        ["Complainant",c.complainant||"Not provided"],
+        ["Incident Time",c.incidentTime||"Not provided"],
+        ["Description",c.description||"No description provided."]
+    ];
+    const evidenceDetails=caseEvidence.map(record=>[
+        ["Evidence ID",record.id],
+        ["File Name",record.fileName||record.name],
+        ["File Type",record.fileType],
+        ["Date Collected",formatDate(record.dateCollected)],
+        ["File Size (bytes)",record.fileSizeBytes===null?"Not recorded":String(record.fileSizeBytes)],
+        ["Investigator",record.investigator],
+        ["Priority",record.priority],
+        ["Status",record.status],
+        ["Storage",record.storage]
+    ]);
+
+    if(reportType==="evidence"){
+        return {title:"Evidence Report",sections:[{title:"Evidence Records for "+c.id,items:evidenceDetails}],generated};
+    }
+    if(reportType==="summary"){
+        return {title:"Investigation Summary",sections:[
+            {title:"Case Overview",items:[caseDetails.slice(0,8)]},
+            {title:"Investigation Summary",items:[
+                [
+                    ["Evidence Items",String(caseEvidence.length)],
+                    ["Complainant",c.complainant||"Not provided"],
+                    ["Incident Details",c.description||"No description provided."]
+                ]
+            ]}
+        ],generated};
+    }
+    return {title:"Complete Forensic Report",sections:[
+        {title:"Case Details",items:[caseDetails]},
+        {title:"Evidence Records ("+caseEvidence.length+")",items:evidenceDetails}
+    ],generated};
+}
+
+function previewReport(){
+    const box=document.getElementById("reportPreview");
+    if(!box) return;
+    const report=buildReportDocument();
+    box.replaceChildren();
+    if(!report){
+        const message=document.createElement("p");
+        message.textContent="No case available. Register a case to generate a report.";
+        box.appendChild(message);
+        return;
+    }
+    const heading=document.createElement("h3");
+    heading.textContent=report.title;
+    box.appendChild(heading);
+    report.sections.forEach(section=>{
+        const sectionHeading=document.createElement("h4");
+        sectionHeading.textContent=section.title;
+        box.appendChild(sectionHeading);
+        if(!section.items.length){
+            const empty=document.createElement("p");
+            empty.textContent="No evidence records are linked to this case.";
+            box.appendChild(empty);
+            return;
+        }
+        section.items.forEach(items=>{
+            const details=document.createElement("div");
+            details.className="detail-grid";
+            items.forEach(([label,value])=>{
+                const item=document.createElement("div");
+                item.className="detail-item";
+                const name=document.createElement("strong");
+                name.textContent=label;
+                const content=document.createElement("span");
+                content.textContent=value||"Not provided";
+                item.append(name,content);
+                details.appendChild(item);
+            });
+            box.appendChild(details);
+        });
+    });
+    const generated=document.createElement("p");
+    generated.textContent="Generated: "+report.generated;
+    box.appendChild(generated);
+}
+
+function generateReport(){
+    const c=getSelectedReportCase();
+    if(!c){ alert("No cases available for report generation."); return; }
+    const report=buildReportDocument();
+    pushStack(report.title+" generated for "+c.id);
+    previewReport();
+    alert(report.title+" generated successfully for "+c.id+"!");
+}
+
+function downloadReport(){
+    const report=buildReportDocument();
+    if(!report){ alert("No case available."); return; }
+    const sections=report.sections.map(section=>{
+        const contents=section.items.length
+            ? section.items.map(items=>items.map(([label,value])=>label+": "+(value||"Not provided")).join("\n")).join("\n\n")
+            : "No evidence records are linked to this case.";
+        return section.title+"\n"+contents;
+    }).join("\n\n");
+    const text=report.title.toUpperCase()+"\n\n"+sections+"\n\nGenerated: "+report.generated;
+    const blob=new Blob([text],{type:"text/plain"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=getSelectedReportCase().id+"_"+report.title.replace(/\s+/g,"_")+".txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function renderArchive(){
+    const table=document.getElementById("archiveTable");
+    if(!table) return;
+    table.innerHTML=cases.length ? cases.map(c=>`<tr><td class="case-id">${c.id}</td><td>${c.type}</td><td>${c.device||"Not specified"}</td><td>${formatDate(c.date)}</td><td><span class="status ${c.status==="Closed"?"closed":c.status==="Open"?"open":"analysis"}">${c.status}</span></td><td><button class="view-btn" onclick="viewCase('${c.id}')">View</button></td></tr>`).join("") : `<tr><td colspan="6" style="text-align:center;padding:25px;">No cases have been registered yet.</td></tr>`;
+}
+
+function saveSettings(){
+    const settings={
+        systemName:document.getElementById("systemName").value,
+        adminName:document.getElementById("adminName").value,
+        casePrefix:document.getElementById("casePrefix").value,
+        defaultPriority:document.getElementById("defaultPriority").value
+    };
+    localStorage.setItem("dfmsSettings",JSON.stringify(settings));
+    localStorage.setItem("dfmsAdminName", settings.adminName || "JOSHLIN");
+    userProfile.name=settings.adminName||"JOSHLIN";
+    localStorage.setItem("dfmsUserProfile",JSON.stringify(userProfile));
+    const profileName=document.getElementById("profileName");
+    if(profileName) profileName.innerText=settings.adminName || "JOSHLIN";
+    renderUserProfile();
+    syncBackendData();
+    document.getElementById("settingsMessage").innerText="✓ Settings saved successfully!";
+}
+
+function loadSettings(){
+    const s=JSON.parse(localStorage.getItem("dfmsSettings")||"null");
+    if(!s){
+       
+const savedName = localStorage.getItem("dfmsAdminName") || "JOSHLIN";
+const profileName = document.getElementById("profileName");
+
+if (profileName) {
+    profileName.innerText = savedName;
+}
+
+        return;
+    }
+    if(s.systemName) document.getElementById("systemName").value=s.systemName;
+    if(s.adminName){
+        document.getElementById("adminName").value=s.adminName;
+        const profileName=document.getElementById("profileName");
+        if(profileName) profileName.innerText=s.adminName;
+    }
+    if(s.casePrefix) document.getElementById("casePrefix").value=s.casePrefix;
+    if(s.defaultPriority) document.getElementById("defaultPriority").value=s.defaultPriority;
+}
+
+// Initial page setup
+document.addEventListener("DOMContentLoaded", async function(){
+    try {
+        await hydrateBackendData();
+        if (typeof renderCases === "function") renderCases();
+        if (typeof renderEvidence === "function") renderEvidence();
+        if (typeof renderQueue === "function") renderQueue();
+        if (typeof renderStack === "function") renderStack();
+        if (typeof renderCustody === "function") renderCustody();
+        if (typeof renderArchive === "function") renderArchive();
+        if (typeof renderPoliceStations === "function") renderPoliceStations();
+        if (typeof initializePhase2 === "function") initializePhase2();
+        if (typeof initializePhase3 === "function") initializePhase3();
+        if (typeof initializePhase4 === "function") initializePhase4();
+        syncBackendData();
+        const totalCasesEl=document.getElementById("totalCases"); if(totalCasesEl) totalCasesEl.innerText=cases.length;
+        if (typeof renderReportCases === "function") {
+            renderReportCases();
+            previewReport();
+        }
+        if (typeof loadSettings === "function") loadSettings();
+        if (typeof renderUserProfile === "function") renderUserProfile();
+    } catch (error) {
+        console.error("Initialisation error:", error);
+    }
+});
+
+</script>
+</body>
+</html>
